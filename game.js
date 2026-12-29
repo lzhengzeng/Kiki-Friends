@@ -143,7 +143,7 @@
     return ZebraData.getLevelsForMode(state.mode || 'boy');
   }
 
-  /* ==================== PARTICLE & CONFETTI FX ==================== */
+  /* ==================== PARTICLE, PRAISE, POP-RING & FLY-TREAT FX ==================== */
   function burstFX(x, y, count) {
     var layer = $('fx-layer');
     if (!layer) return;
@@ -154,32 +154,103 @@
 
     for (var i = 0; i < n; i++) {
       var p = document.createElement('div');
-      p.className = 'fx-particle';
-      var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
-      var dist = 55 + Math.random() * 95;
+      var isRibbon = i % 3 === 0;
+      p.className = 'fx-particle' + (isRibbon ? ' shape-ribbon' : '');
+      var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+      var dist = 58 + Math.random() * 102;
       p.style.left = x + 'px';
       p.style.top = y + 'px';
       p.style.background = colors[i % colors.length];
-      p.style.width = (10 + Math.random() * 8) + 'px';
-      p.style.height = p.style.width;
+      if (isRibbon) {
+        p.style.width = '14px';
+        p.style.height = '7px';
+      } else {
+        var sz = (9 + Math.random() * 8) + 'px';
+        p.style.width = sz;
+        p.style.height = sz;
+        p.style.borderRadius = '50%';
+      }
       p.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
-      p.style.setProperty('--ty', Math.round(Math.sin(angle) * dist - 20) + 'px');
-      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 360) + 'deg');
+      p.style.setProperty('--ty', Math.round(Math.sin(angle) * dist - 22) + 'px');
+      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 420) + 'deg');
       layer.appendChild(p);
       setTimeout(function (node) {
         if (node.parentNode) node.parentNode.removeChild(node);
-      }, 900, p);
+      }, 920, p);
     }
 
     var s = document.createElement('div');
     s.className = 'fx-star';
-    s.textContent = state.mode === 'girl' ? '✨' : '⭐';
+    s.innerHTML = ZebraArt.icon('star');
     s.style.left = x + 'px';
     s.style.top = y + 'px';
     layer.appendChild(s);
     setTimeout(function () {
       if (s.parentNode) s.parentNode.removeChild(s);
-    }, 950);
+    }, 960);
+  }
+
+  function showFloatingPraise(el, text) {
+    var layer = $('fx-layer');
+    if (!layer || !el) return;
+    var r = el.getBoundingClientRect();
+    var p = document.createElement('div');
+    p.className = 'fx-praise';
+    p.textContent = text || 'Awesome!';
+    p.style.left = Math.max(70, Math.min(window.innerWidth - 70, r.left + r.width / 2)) + 'px';
+    p.style.top = Math.max(70, r.top + 10) + 'px';
+    layer.appendChild(p);
+    setTimeout(function () {
+      if (p.parentNode) p.parentNode.removeChild(p);
+    }, 980);
+  }
+
+  function spawnPopRing(el) {
+    var layer = $('fx-layer');
+    if (!layer || !el) return;
+    var r = el.getBoundingClientRect();
+    var ring = document.createElement('div');
+    ring.className = 'fx-pop-ring';
+    ring.style.left = (r.left + r.width / 2) + 'px';
+    ring.style.top = (r.top + r.height / 2) + 'px';
+    layer.appendChild(ring);
+    setTimeout(function () {
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 480);
+  }
+
+  function flyTreatToBuddy(fromEl, toEl, artKey) {
+    var layer = $('fx-layer');
+    if (!layer || !fromEl || !toEl) return;
+    var r1 = fromEl.getBoundingClientRect();
+    var r2 = toEl.getBoundingClientRect();
+    var node = document.createElement('div');
+    node.className = 'fx-fly-treat';
+    node.innerHTML = ZebraArt.get(artKey);
+    var sx = r1.left + r1.width / 2;
+    var sy = r1.top + r1.height / 2;
+    var dx = (r2.left + r2.width / 2) - sx;
+    var dy = (r2.top + r2.height / 2) - sy;
+    node.style.left = sx + 'px';
+    node.style.top = sy + 'px';
+    layer.appendChild(node);
+    requestAnimationFrame(function () {
+      node.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) scale(0.55) rotate(14deg)';
+      node.style.opacity = '0.2';
+    });
+    setTimeout(function () {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    }, 450);
+  }
+
+  function hydrateStaticIcons() {
+    var logo = $('welcome-logo-art');
+    if (logo) logo.innerHTML = ZebraArt.get('zebra');
+    var nodes = document.querySelectorAll('[data-ui-icon]');
+    for (var i = 0; i < nodes.length; i++) {
+      var name = nodes[i].getAttribute('data-ui-icon');
+      nodes[i].innerHTML = ZebraArt.icon(name);
+    }
   }
 
   function burstFromEl(el, count) {
@@ -291,11 +362,18 @@
 
     for (var w = 0; w < theme.worlds.length; w++) {
       var world = theme.worlds[w];
-      html += '<section class="world-section">';
+      var worldDone = 0;
+      for (var wd = 0; wd < world.levels.length; wd++) {
+        if ((profile.stars[world.levels[wd]] || 0) > 0) worldDone++;
+      }
+      html += '<section class="world-section world-accent-' + (w + 1) + '">';
       html += '<div class="world-header">';
+      html += '<div class="world-title-group">';
       html += '<h3 class="world-title">' + world.title + '</h3>';
+      html += '<span class="world-progress-pill">' + worldDone + '/' + world.levels.length + '</span>';
+      html += '</div>';
       if (world.isPhonicsWorld) {
-        html += '<button type="button" class="world-action-btn" data-open-az="1">🔤 A-Z 点读墙 🔊</button>';
+        html += '<button type="button" class="world-action-btn" data-open-az="1"><span class="ui-svg-icon ui-svg-xs">' + ZebraArt.icon('abc') + '</span><span>A-Z 点读墙</span></button>';
       } else {
         html += '<span class="world-badge">' + world.badge + '</span>';
       }
@@ -317,19 +395,22 @@
 
         html += '<button type="button" class="' + cls + '" data-level-id="' + lid + '" ' + (isUnlocked ? '' : 'aria-disabled="true"') + '>';
         html += '<span class="level-num-pill">第 ' + lid + ' 关</span>';
-        if (lv.exclusiveTag) {
+        if (!isUnlocked) {
+          html += '<span class="level-lock-pill" aria-hidden="true">' + ZebraArt.icon('lock') + '</span>';
+        } else if (lv.exclusiveTag) {
           html += '<span class="level-theme-tag">' + lv.exclusiveTag + '</span>';
         }
         html += '<div class="level-icon-wrap">' + ZebraArt.get(lv.icon) + '</div>';
         html += '<div class="level-title-zh">' + lv.titleZh + '</div>';
         html += '<div class="level-title-en">' + lv.titleEn + '</div>';
-        html += '<div class="level-stars-row">';
-        for (var st = 1; st <= 3; st++) {
-          html += '<span class="' + (st <= stars ? '' : 'dim') + '">⭐</span>';
-        }
-        html += '</div>';
-        if (!isUnlocked) {
-          html += '<div class="level-lock-badge" aria-hidden="true">🔒</div>';
+        if (isCurrent) {
+          html += '<div class="level-play-tag">去玩吧 ▶</div>';
+        } else {
+          html += '<div class="level-stars-row">';
+          for (var st = 1; st <= 3; st++) {
+            html += '<span class="lv-star">' + ZebraArt.icon(st <= stars ? 'star' : 'star-dim') + '</span>';
+          }
+          html += '</div>';
         }
         html += '</button>';
       }
@@ -389,35 +470,46 @@
     $('play-progress-fill').style.width = Math.max(6, Math.min(100, progressPct)) + '%';
     var stars = $('play-stars-hud').querySelectorAll('.hud-star');
     for (var i = 0; i < stars.length; i++) {
-      stars[i].classList.toggle('lit', i < litStars);
+      var isLit = i < litStars;
+      stars[i].classList.toggle('lit', isLit);
+      stars[i].innerHTML = ZebraArt.icon(isLit ? 'star' : 'star-dim');
     }
   }
 
-  function buildPromptBar(enTitle, zhSub, speakEn, speakZh) {
+  function buildPromptBar(enTitle, zhSub) {
     var theme = getTheme();
     return (
       '<div class="stage-prompt-bar">' +
-      '  <div class="prompt-buddy" id="prompt-buddy">' + ZebraArt.get(theme.buddyArt) + '</div>' +
+      '  <button type="button" class="prompt-buddy" id="prompt-buddy" aria-label="点小伙伴重听语音">' + ZebraArt.get(theme.buddyArt) + '</button>' +
       '  <div class="prompt-copy">' +
       '    <div class="prompt-en">' + enTitle + '</div>' +
       '    <div class="prompt-zh">' + zhSub + '</div>' +
       '  </div>' +
-      '  <button type="button" class="prompt-speak-btn" id="btn-prompt-speak" aria-label="再听一遍">🔊</button>' +
+      '  <button type="button" class="prompt-speak-btn" id="btn-prompt-speak" aria-label="再听一遍"><span class="ui-svg-icon ui-svg-lg">' + ZebraArt.icon('speaker') + '</span></button>' +
       '</div>'
     );
   }
 
   function wirePromptSpeak(speakEn, speakZh) {
-    var btn = $('btn-prompt-speak');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    function triggerSpeak() {
       ZebraAudio.unlock();
-      btn.classList.add('speaking');
+      var btn = $('btn-prompt-speak');
+      if (btn) btn.classList.add('speaking');
+      buddyReact('cheer');
       ZebraAudio.speak(speakEn, speakZh, {
-        onEnd: function () { btn.classList.remove('speaking'); }
+        onEnd: function () { if (btn) btn.classList.remove('speaking'); }
       });
-      setTimeout(function () { btn.classList.remove('speaking'); }, 1500);
-    });
+      setTimeout(function () { if (btn) btn.classList.remove('speaking'); }, 1500);
+    }
+    var btn = $('btn-prompt-speak');
+    if (btn) btn.addEventListener('click', triggerSpeak);
+    var buddy = $('prompt-buddy');
+    if (buddy) {
+      buddy.addEventListener('click', function () {
+        burstFromEl(buddy, 8);
+        triggerSpeak();
+      });
+    }
   }
 
   function buddyReact(type) {
@@ -456,7 +548,7 @@
       var w = lv.words[i];
       var isHeard = Boolean(phaseState.heardMap[w.id]);
       html += '<button type="button" class="word-card' + (isHeard ? ' heard' : '') + '" data-word-idx="' + i + '">';
-      html += '<span class="word-card-check">✓</span>';
+      html += '<span class="word-card-check">' + ZebraArt.icon('check') + '</span>';
       html += '<div class="word-card-art">' + ZebraArt.get(w.art) + '</div>';
       html += '<div class="word-card-label">' + w.en + '</div>';
       html += '<div class="word-card-sub">' + w.zh + '</div>';
@@ -560,7 +652,7 @@
     var main = $('play-main');
     var colsClass = choiceCount === 3 ? 'cols-3' : 'cols-2';
 
-    var html = buildPromptBar('🔊 ' + target.en + '?', askZh, askEn, target.zh);
+    var html = buildPromptBar('Find ' + target.en + '!', askZh, askEn, target.zh);
     html += '<div class="quiz-grid ' + colsClass + '">';
     for (var i = 0; i < options.length; i++) {
       var opt = options[i];
@@ -595,6 +687,7 @@
 
           var praises = ['Awesome!', 'Great job!', 'Super!', 'Yes!'];
           var p = praises[phaseState.findIndex % praises.length];
+          showFloatingPraise(this, p);
           ZebraAudio.speak(p + ' ' + target.speak + '!');
 
           setTimeout(function () {
@@ -669,7 +762,7 @@
     updatePlayHUD(1, 62, '3. ' + lv.miniTitle + ' (1/' + items.length + ')');
 
     var html = buildPromptBar(
-      '🫧 Pop ' + first.en + '!',
+      'Pop ' + first.en + '!',
       lv.miniTitle + ' · 戳破对应的泡泡',
       'Pop ' + first.speak + '!',
       first.zh
@@ -691,16 +784,26 @@
       var target = phaseState.bubbleOrder[phaseState.bubbleIdx];
       if (!target) return;
       var enEl = main.querySelector('.prompt-en');
-      if (enEl) enEl.textContent = '🫧 Pop ' + target.en + '!';
+      if (enEl) enEl.textContent = 'Pop ' + target.en + '!';
       updatePlayHUD(1, 62 + Math.round((phaseState.bubbleIdx / items.length) * 24), '3. ' + lv.miniTitle + ' (' + (phaseState.bubbleIdx + 1) + '/' + items.length + ')');
 
-      /* Re-wire speak button cleanly */
+      /* Re-wire speak & buddy buttons cleanly */
       var btn = $('btn-prompt-speak');
       if (btn) {
         var clone = btn.cloneNode(true);
         btn.parentNode.replaceChild(clone, btn);
         clone.addEventListener('click', function () {
           ZebraAudio.unlock();
+          ZebraAudio.speak('Pop ' + target.speak + '!', target.zh);
+        });
+      }
+      var buddy = $('prompt-buddy');
+      if (buddy) {
+        var bClone = buddy.cloneNode(true);
+        buddy.parentNode.replaceChild(bClone, buddy);
+        bClone.addEventListener('click', function () {
+          ZebraAudio.unlock();
+          burstFromEl(bClone, 8);
           ZebraAudio.speak('Pop ' + target.speak + '!', target.zh);
         });
       }
@@ -731,7 +834,9 @@
           ZebraAudio.sfx.pop();
           this.classList.remove('hint-glow');
           this.classList.add('popped');
+          spawnPopRing(this);
           burstFromEl(this, 22);
+          showFloatingPraise(this, 'Pop! ' + target.en);
           buddyReact('cheer');
           ZebraAudio.speak('Pop! ' + target.speak + '!');
 
@@ -782,7 +887,7 @@
     var main = $('play-main');
     var askEn = 'Count ' + wordMap[targetN] + '!';
     var html = buildPromptBar(
-      '🔢 Count ' + targetN + ' (' + wordMap[targetN] + ')!',
+      'Count ' + targetN + ' (' + wordMap[targetN] + ')!',
       '请点一点，数出 ' + targetN + ' 个' + theme.countTokenName + '吧！',
       askEn,
       '数出 ' + targetN + ' 个'
@@ -868,8 +973,8 @@
 
     var main = $('play-main');
     var promptHeadline = isFruit
-      ? ('🍽️ 喂小伙伴吃 ' + target.en)
-      : (isFamily ? ('👋 和家人打招呼：' + target.en) : ('🐾 邀请 ' + target.en + ' 来玩'));
+      ? ('Feed ' + target.en + '!')
+      : (isFamily ? ('Say Hi to ' + target.en + '!') : ('Hello, ' + target.en + '!'));
     var html = buildPromptBar(
       promptHeadline,
       '听一听，点下面的卡片送给' + theme.buddyName,
@@ -909,9 +1014,13 @@
           phaseState.locked = true;
           this.classList.add('heard', 'pop-anim');
           var buddyEl = $('feed-buddy-svg');
-          if (buddyEl) buddyEl.classList.add('munching');
-          ZebraAudio.sfx.munch();
-          burstFromEl(buddyEl || this, 22);
+          flyTreatToBuddy(this, buddyEl, target.art);
+          setTimeout(function () {
+            if (buddyEl) buddyEl.classList.add('munching');
+            ZebraAudio.sfx.munch();
+            burstFromEl(buddyEl, 22);
+            showFloatingPraise(buddyEl, isFruit ? 'Yummy!' : 'Awesome!');
+          }, 260);
           ZebraAudio.speak(isFruit ? ('Yummy! ' + target.speak + '!') : ('Yay! Hello ' + target.speak + '!'));
 
           setTimeout(function () {
@@ -959,7 +1068,7 @@
     var main = $('play-main');
 
     var html = buildPromptBar(
-      '👋 Touch your ' + target.en + '!',
+      'Touch your ' + target.en + '!',
       '在小朋友身上点一点：' + target.zh,
       askEn,
       '摸一摸' + target.zh
@@ -1005,6 +1114,7 @@
           this.classList.add('correct-flash');
           ZebraAudio.sfx.correct();
           burstFromEl(this, 20);
+          showFloatingPraise(this, 'Great! ' + target.en);
           buddyReact('cheer');
           ZebraAudio.speak('Great! ' + target.speak + '!');
 
@@ -1064,7 +1174,7 @@
 
     var main = $('play-main');
     var html = buildPromptBar(
-      '💬 ' + item.fullEn,
+      item.fullEn,
       '听完整的句子，把缺少的图片放进魔法框里！',
       item.fullEn,
       item.zh
@@ -1112,6 +1222,7 @@
           this.classList.add('heard', 'pop-anim');
           ZebraAudio.sfx.correct();
           burstFromEl(slot || this, 22);
+          showFloatingPraise(slot || this, 'Super!');
           buddyReact('cheer');
           ZebraAudio.speak('Awesome! ' + item.fullEn);
 
@@ -1164,7 +1275,7 @@
     var main = $('play-main');
 
     var html = buildPromptBar(
-      '🔤 ' + target.letter + ' is for ' + target.word + '!',
+      target.letter + ' is for ' + target.word + '!',
       '听字母发音，帮字母 ' + target.letter + ' 找到它的好朋友图片吧！',
       askEn,
       target.zh
@@ -1207,6 +1318,7 @@
           this.classList.add('heard', 'pop-anim');
           ZebraAudio.sfx.correct();
           burstFromEl(this, 22);
+          showFloatingPraise(this, target.letter + ' · ' + target.word + '!');
           buddyReact('cheer');
           recordLearnedWord(target.en);
           ZebraAudio.speak('Awesome! ' + askEn);
@@ -1247,7 +1359,7 @@
 
     var main = $('play-main');
     var html = buildPromptBar(
-      '🎤 Say it loud!',
+      'Say it loud!',
       '点击下方大话筒，跟着大声读出来就能领星星贴纸！',
       lv.speakPhrase,
       lv.speakZh
@@ -1263,7 +1375,7 @@
     html += '</div>';
 
     html += '<div class="voice-waves" id="voice-waves"><span></span><span></span><span></span><span></span><span></span></div>';
-    html += '<button type="button" class="mic-btn" id="btn-mic-speak" aria-label="点我大声跟读">🎤</button>';
+    html += '<div class="mic-stage"><button type="button" class="mic-btn" id="btn-mic-speak" aria-label="点我大声跟读">' + ZebraArt.icon('mic') + '</button></div>';
     html += '<div style="font-weight:800;font-size:14px;color:var(--text-sub)" id="mic-hint">点一下话筒，大声说出来！</div>';
     html += '</div>';
 
@@ -1314,14 +1426,16 @@
     }
     saveState();
 
-    /* Render Victory Modal */
+    /* Render Victory Modal with crisp vector stars & cheering buddy */
     var starHtml = '';
     for (var i = 1; i <= 3; i++) {
-      starHtml += '<span class="v-star" style="' + (i > earned ? 'opacity:0.25;filter:grayscale(1)' : '') + '">⭐</span>';
+      starHtml += '<span class="v-star">' + ZebraArt.icon(i <= earned ? 'star' : 'star-dim') + '</span>';
     }
     $('victory-stars').innerHTML = starHtml;
-    $('victory-title').textContent = lv.id === totalLevels ? '🏆 全部通关！超级小明星！' : 'Awesome! 闯关成功！';
+    $('victory-title').textContent = lv.id === totalLevels ? '全部通关！超级小明星！' : 'Awesome! 闯关成功！';
     $('victory-sub').textContent = '获得 ' + earned + ' 颗金星星 · 解锁专属贴纸！';
+    var vBuddy = $('victory-buddy-art');
+    if (vBuddy) vBuddy.innerHTML = ZebraArt.get(theme.buddyArt);
     $('victory-sticker-art').innerHTML = ZebraArt.get(lv.sticker.art);
     $('victory-sticker-name').textContent = lv.sticker.name;
 
@@ -1550,13 +1664,16 @@
       switchScreen('welcome');
     });
 
-    /* Map banner speak greeting */
-    $('btn-map-greet-speak').addEventListener('click', function () {
+    /* Map banner speak greeting & pokeable buddy */
+    function greetFromMap(el) {
       ZebraAudio.unlock();
       var t = getTheme();
       ZebraAudio.speak(t.greetingEn, t.greetingZh);
-      burstFromEl(this, 10);
-    });
+      burstFromEl(el, 12);
+      showFloatingPraise(el, 'Hi!');
+    }
+    $('btn-map-greet-speak').addEventListener('click', function () { greetFromMap(this); });
+    $('map-buddy-art').addEventListener('click', function () { greetFromMap(this); });
 
     /* A-Z Alphabet soundboard buttons */
     $('btn-open-alphabet').addEventListener('click', function () {
@@ -1670,6 +1787,7 @@
 
   /* ==================== INIT ==================== */
   function init() {
+    hydrateStaticIcons();
     ZebraAudio.configure({
       voiceEngine: state.settings.voiceEngine,
       rate: state.settings.rate,

@@ -11,21 +11,24 @@
   <meta name="full-screen" content="yes">
   <meta name="theme-color" content="#38BDF8" id="meta-theme-color">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="斑马奇趣英语岛 · 4岁宝宝闯关启蒙">
-  <meta property="og:description" content="循序渐进18大启蒙关卡（覆盖家庭/衣物/天气/海洋与完整A-Z自然拼读），男孩恐龙探险 & 女孩独角兽魔法双模式！">
-  <title>斑马奇趣英语岛 · 4岁英语启蒙闯关</title>
+  <meta property="og:title" content="斑马奇趣英语岛 · Kiki &amp; Friends 4岁英语启蒙">
+  <meta property="og:description" content="循序渐进18大启蒙关卡（覆盖家庭/衣物/天气/海洋与完整A-Z自然拼读），男孩恐龙探险 &amp; 女孩独角兽魔法双模式！">
+  <title>斑马奇趣英语岛 · Kiki &amp; Friends 4岁英语启蒙</title>
   <style>
 /* ==========================================================================
-   斑马奇趣英语岛 · 4岁幼儿启蒙闯关游戏
+   斑马奇趣英语岛 · Kiki & Friends 精致绘本视觉系统
    WeChat WebView + iPhone/Android + iPad Portrait/Landscape Adaptive Styles
    ========================================================================== */
 
 :root {
-  /* Default Boy Explorer Palette */
-  --bg-top: #DFF4FF;
-  --bg-bottom: #E8FCEB;
+  /* Boy Explorer Sunny Sky & Emerald Meadow Palette */
+  --bg-top: #D6F1FF;
+  --bg-mid: #ECFAFF;
+  --bg-bottom: #E2FBE9;
+  --hill-back: rgba(125, 211, 252, 0.28);
+  --hill-front: rgba(110, 231, 183, 0.34);
   --surface: #FFFFFF;
-  --surface-soft: #F2FAFF;
+  --surface-soft: #F0F9FF;
   --primary: #0EA5E9;
   --primary-dark: #0284C7;
   --primary-shadow: #0369A1;
@@ -39,22 +42,27 @@
   --text-main: #1E293B;
   --text-sub: #475569;
   --card-border: #BAE6FD;
-  --blob-1: rgba(56, 189, 248, 0.25);
-  --blob-2: rgba(52, 211, 153, 0.25);
-  --blob-3: rgba(251, 191, 36, 0.22);
-  --banner-grad: linear-gradient(135deg, #38BDF8 0%, #22C55E 100%);
+  --card-shadow-tint: rgba(14, 165, 233, 0.14);
+  --halo-bg: rgba(224, 242, 254, 0.72);
+  --blob-1: rgba(56, 189, 248, 0.22);
+  --blob-2: rgba(52, 211, 153, 0.22);
+  --blob-3: rgba(251, 191, 36, 0.18);
+  --banner-grad: linear-gradient(135deg, #22B8F6 0%, #0EA5E9 52%, #10B981 100%);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-  --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --radius-xl: 30px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
 }
 
 body[data-theme="girl"] {
-  --bg-top: #FFF0F6;
-  --bg-bottom: #F5F0FF;
+  --bg-top: #FFEBF4;
+  --bg-mid: #FFF6FA;
+  --bg-bottom: #F3ECFF;
+  --hill-back: rgba(249, 168, 212, 0.26);
+  --hill-front: rgba(216, 180, 254, 0.3);
   --surface: #FFFFFF;
   --surface-soft: #FFF5FA;
   --primary: #EC4899;
@@ -66,10 +74,12 @@ body[data-theme="girl"] {
   --secondary: #F472B6;
   --secondary-shadow: #BE185D;
   --card-border: #FBCFE8;
-  --blob-1: rgba(244, 114, 182, 0.24);
-  --blob-2: rgba(192, 132, 252, 0.24);
-  --blob-3: rgba(253, 224, 71, 0.26);
-  --banner-grad: linear-gradient(135deg, #F472B6 0%, #A855F7 100%);
+  --card-shadow-tint: rgba(236, 72, 153, 0.14);
+  --halo-bg: rgba(252, 231, 243, 0.78);
+  --blob-1: rgba(244, 114, 182, 0.22);
+  --blob-2: rgba(192, 132, 252, 0.22);
+  --blob-3: rgba(253, 224, 71, 0.22);
+  --banner-grad: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #A855F7 100%);
 }
 
 *, *::before, *::after {
@@ -91,7 +101,7 @@ html, body {
   touch-action: manipulation;
   font-family: "PingFang SC", "Hiragino Sans GB", "Rounded Mplus 1c", "Nunito", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-main);
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 54%, var(--bg-bottom) 100%);
   transition: background 0.45s ease;
 }
 
@@ -110,7 +120,20 @@ svg {
   pointer-events: none;
 }
 
-/* ==================== DECORATIVE BACKGROUND ==================== */
+/* Unified crisp vector UI icon sizing */
+.ui-svg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.ui-svg-icon svg { width: 100%; height: 100%; }
+.ui-svg-xs { width: 16px; height: 16px; }
+.ui-svg-sm { width: 20px; height: 20px; }
+.ui-svg-md { width: 22px; height: 22px; }
+.ui-svg-lg { width: 26px; height: 26px; }
+
+/* ==================== LIVING STORYBOOK BACKGROUND ==================== */
 .bg-decor {
   position: fixed;
   inset: 0;
@@ -122,19 +145,69 @@ svg {
 .bg-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(26px);
-  animation: blobFloat 14s ease-in-out infinite alternate;
+  filter: blur(34px);
+  animation: blobFloat 15s ease-in-out infinite alternate;
 }
-.bg-blob-1 { width: 280px; height: 280px; background: var(--blob-1); top: -60px; left: -60px; }
-.bg-blob-2 { width: 320px; height: 320px; background: var(--blob-2); bottom: -80px; right: -70px; animation-delay: -5s; }
-.bg-blob-3 { width: 220px; height: 220px; background: var(--blob-3); top: 42%; left: 55%; animation-delay: -9s; }
+.bg-blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -90px; left: -80px; }
+.bg-blob-2 { width: 360px; height: 360px; background: var(--blob-2); bottom: -90px; right: -90px; animation-delay: -6s; }
+.bg-blob-3 { width: 240px; height: 240px; background: var(--blob-3); top: 38%; left: 56%; animation-delay: -10s; }
+
+.bg-cloud {
+  position: absolute;
+  will-change: transform;
+}
+.bg-cloud-1 {
+  width: clamp(120px, 24vw, 220px);
+  top: 6%;
+  left: -10%;
+  animation: cloudDrift 34s linear infinite;
+}
+.bg-cloud-2 {
+  width: clamp(95px, 18vw, 170px);
+  top: 17%;
+  right: -8%;
+  animation: cloudDriftReverse 42s linear infinite;
+}
+
+.bg-twinkle {
+  position: absolute;
+  color: #FBBF24;
+  opacity: 0.45;
+  font-size: 18px;
+  animation: twinkleAnim 3.6s ease-in-out infinite;
+}
+.bg-twinkle-1 { top: 12%; left: 16%; }
+.bg-twinkle-2 { top: 22%; right: 14%; font-size: 14px; animation-delay: -1.3s; }
+.bg-twinkle-3 { bottom: 18%; left: 10%; font-size: 15px; animation-delay: -2.4s; }
+
+.bg-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(72px, 14vh, 140px);
+}
+.hill-back { fill: var(--hill-back); transition: fill 0.45s ease; }
+.hill-front { fill: var(--hill-front); transition: fill 0.45s ease; }
 
 @keyframes blobFloat {
   0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(22px, -24px) scale(1.1); }
+  100% { transform: translate(24px, -22px) scale(1.08); }
+}
+@keyframes cloudDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(125vw); }
+}
+@keyframes cloudDriftReverse {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-125vw); }
+}
+@keyframes twinkleAnim {
+  0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.25) rotate(20deg); opacity: 0.72; }
 }
 
-/* ==================== FX / PARTICLE LAYER ==================== */
+/* ==================== FX / PARTICLE / PRAISE / FLY-TREAT LAYER ==================== */
 .fx-layer {
   position: fixed;
   inset: 0;
@@ -145,30 +218,82 @@ svg {
 
 .fx-particle {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
   pointer-events: none;
   will-change: transform, opacity;
-  animation: particleFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: particleFly 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fx-particle.shape-ribbon {
+  border-radius: 3px;
 }
 
 .fx-star {
   position: absolute;
-  font-size: 26px;
+  width: 34px;
+  height: 34px;
   pointer-events: none;
-  animation: starFloatUp 0.9s ease-out forwards;
+  animation: starFloatUp 0.92s ease-out forwards;
 }
+.fx-star svg { width: 100%; height: 100%; }
+
+.fx-praise {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 2.5px solid #FBBF24;
+  color: #B45309;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+  animation: praiseRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fx-pop-ring {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  margin-top: -45px;
+  border-radius: 50%;
+  border: 5px solid var(--primary);
+  animation: popRingOut 0.45s ease-out forwards;
+}
+
+.fx-fly-treat {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  margin-left: -37px;
+  margin-top: -37px;
+  z-index: 920;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+}
+.fx-fly-treat svg { width: 100%; height: 100%; }
 
 @keyframes particleFly {
   0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot)); opacity: 0; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.25) rotate(var(--rot)); opacity: 0; }
 }
 
 @keyframes starFloatUp {
-  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-  50% { transform: translate(-50%, -115%) scale(1.25); opacity: 1; }
-  100% { transform: translate(-50%, -170%) scale(0.8); opacity: 0; }
+  0% { transform: translate(-50%, -50%) scale(0.45) rotate(-15deg); opacity: 1; }
+  50% { transform: translate(-50%, -120%) scale(1.2) rotate(12deg); opacity: 1; }
+  100% { transform: translate(-50%, -175%) scale(0.75) rotate(24deg); opacity: 0; }
+}
+
+@keyframes praiseRise {
+  0% { transform: translate(-50%, -20%) scale(0.6); opacity: 0; }
+  22% { transform: translate(-50%, -85%) scale(1.08); opacity: 1; }
+  75% { transform: translate(-50%, -130%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -165%) scale(0.9); opacity: 0; }
+}
+
+@keyframes popRingOut {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
 }
 
 /* ==================== APP SHELL & SCREENS ==================== */
@@ -195,11 +320,11 @@ svg {
 
 .screen.active {
   display: flex;
-  animation: screenFadeIn 0.32s ease-out;
+  animation: screenFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes screenFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -209,40 +334,54 @@ svg {
   -webkit-overflow-scrolling: touch;
   align-items: center;
   justify-content: center;
-  padding: max(16px, var(--safe-top)) 16px max(18px, var(--safe-bottom));
+  padding: max(16px, var(--safe-top)) 16px max(20px, var(--safe-bottom));
 }
 
 .welcome-inner {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   text-align: center;
   margin: auto;
 }
 
-.welcome-badge {
-  display: inline-block;
-  padding: 6px 16px;
+.welcome-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px 5px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  color: #0284C7;
-  font-weight: 800;
-  font-size: clamp(13px, 3vw, 15px);
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.14);
   margin-bottom: 10px;
+}
+
+.welcome-crest-art {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+.welcome-crest-art svg { width: 100%; height: 100%; }
+
+.welcome-badge {
+  color: #0284C7;
+  font-weight: 900;
+  font-size: clamp(12px, 3vw, 14px);
+  letter-spacing: 0.3px;
 }
 
 .welcome-title {
   margin: 0 0 6px;
-  font-size: clamp(28px, 6.5vw, 44px);
+  font-size: clamp(30px, 6.8vw, 48px);
   font-weight: 900;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   color: #1E293B;
-  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.95), 0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 .welcome-subtitle {
-  margin: 0 0 20px;
-  font-size: clamp(15px, 3.6vw, 20px);
+  margin: 0 0 22px;
+  font-size: clamp(14px, 3.6vw, 19px);
   color: var(--text-sub);
   font-weight: 700;
 }
@@ -250,21 +389,37 @@ svg {
 .hero-picker {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 3vw, 26px);
+  gap: clamp(14px, 3vw, 28px);
   align-items: stretch;
 }
 
 .hero-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(16px, 3vw, 26px) clamp(12px, 2.5vw, 22px) clamp(16px, 3vw, 24px);
-  border-radius: var(--radius-xl);
+  padding: clamp(18px, 3vw, 28px) clamp(14px, 2.5vw, 24px) clamp(18px, 3vw, 26px);
+  border-radius: 32px;
   background: #FFFFFF;
   border: 4px solid transparent;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 0 0 50% 50%;
+  pointer-events: none;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
 }
 
 .hero-card:active {
@@ -273,41 +428,58 @@ svg {
 
 .hero-card-boy {
   border-color: #7DD3FC;
-  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 55%, #ECFDF5 100%);
-  box-shadow: 0 10px 0 #38BDF8, 0 16px 28px rgba(14, 165, 233, 0.22);
+  background: linear-gradient(180deg, #E8F7FF 0%, #FFFFFF 52%, #E8FDF1 100%);
+  box-shadow: 0 10px 0 #38BDF8, 0 18px 34px rgba(14, 165, 233, 0.22);
 }
 
 .hero-card-girl {
   border-color: #F9A8D4;
-  background: linear-gradient(180deg, #FDF2F8 0%, #FFFFFF 55%, #FAF5FF 100%);
-  box-shadow: 0 10px 0 #F472B6, 0 16px 28px rgba(236, 72, 153, 0.22);
+  background: linear-gradient(180deg, #FFF0F7 0%, #FFFFFF 52%, #F6EEFF 100%);
+  box-shadow: 0 10px 0 #F472B6, 0 18px 34px rgba(236, 72, 153, 0.22);
 }
 
 .hero-card-ribbon {
-  font-size: clamp(12px, 2.8vw, 15px);
+  position: relative;
+  z-index: 1;
+  font-size: clamp(12px, 2.8vw, 14px);
   font-weight: 900;
-  padding: 5px 14px;
+  padding: 5px 15px;
   border-radius: 999px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .hero-card-boy .hero-card-ribbon {
-  background: #E0F2FE;
+  background: #DFF3FE;
   color: #0369A1;
+  border: 1.5px solid #BAE6FD;
 }
 
 .hero-card-girl .hero-card-ribbon {
   background: #FCE7F3;
   color: #BE185D;
+  border: 1.5px solid #FBCFE8;
+}
+
+.hero-avatar-halo {
+  position: relative;
+  z-index: 1;
+  border-radius: 50%;
+  padding: 8px;
+  margin: 4px 0 10px;
+}
+.halo-boy {
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.72) 0%, rgba(224, 242, 254, 0) 72%);
+}
+.halo-girl {
+  background: radial-gradient(circle, rgba(251, 207, 232, 0.75) 0%, rgba(252, 231, 243, 0) 72%);
 }
 
 .hero-avatar-stage {
-  width: clamp(112px, 28vw, 185px);
-  height: clamp(112px, 28vw, 185px);
+  width: clamp(112px, 26vw, 178px);
+  height: clamp(112px, 26vw, 178px);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4px 0 8px;
   animation: gentleBob 2.8s ease-in-out infinite;
 }
 
@@ -318,52 +490,70 @@ svg {
 .hero-avatar-stage svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.1));
 }
 
 .hero-card-name {
-  font-size: clamp(17px, 4.2vw, 24px);
+  position: relative;
+  z-index: 1;
+  font-size: clamp(18px, 4.2vw, 24px);
   font-weight: 900;
   color: #1E293B;
   margin-bottom: 8px;
 }
 
 .hero-card-tags {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .hero-card-tags span {
   font-size: clamp(11px, 2.5vw, 13px);
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
   border: 1.5px solid rgba(15, 23, 42, 0.08);
   color: #334155;
 }
 
 .hero-cta {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 210px;
-  padding: 12px 16px;
+  max-width: 220px;
+  padding: 12px 18px;
   border-radius: 999px;
   color: #FFFFFF;
-  font-size: clamp(15px, 3.6vw, 19px);
+  font-size: clamp(15px, 3.6vw, 18px);
   font-weight: 900;
   margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
+
+.cta-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+}
+.cta-icon svg { width: 100%; height: 100%; }
 
 .hero-cta-boy {
   background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
-  box-shadow: 0 5px 0 #0369A1;
+  box-shadow: 0 5px 0 #0369A1, inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
 
 .hero-cta-girl {
   background: linear-gradient(180deg, #F472B6 0%, #DB2777 100%);
-  box-shadow: 0 5px 0 #9D174D;
+  box-shadow: 0 5px 0 #9D174D, inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
 
 .welcome-footer-hint {
@@ -371,11 +561,23 @@ svg {
   font-size: clamp(12px, 3vw, 14px);
   font-weight: 700;
   color: #475569;
-  background: rgba(255, 255, 255, 0.72);
-  display: inline-block;
-  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
   border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
+
+.hint-speaker-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  display: inline-flex;
+}
+.hint-speaker-icon svg { width: 100%; height: 100%; }
 
 @keyframes gentleBob {
   0%, 100% { transform: translateY(0); }
@@ -390,10 +592,11 @@ svg {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   z-index: 20;
 }
 
@@ -407,16 +610,16 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 42px;
   padding: 5px 12px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 2.5px solid var(--card-border);
-  box-shadow: 0 4px 0 var(--card-border);
+  box-shadow: 0 4px 0 var(--card-border), 0 6px 12px rgba(15, 23, 42, 0.04);
   font-weight: 800;
   font-size: 14px;
   color: var(--text-main);
-  transition: transform 0.14s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .pill-btn:active {
@@ -425,68 +628,50 @@ svg {
 }
 
 .hero-pill-icon {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
 }
-
-.hero-pill-icon svg {
-  width: 100%;
-  height: 100%;
-}
+.hero-pill-icon svg { width: 100%; height: 100%; }
 
 .hero-pill-swap {
   color: var(--primary);
-  font-size: 15px;
-  margin-left: 2px;
+  font-size: 14px;
+  margin-left: 1px;
 }
 
 .sticker-pill {
   border-color: #FDE68A;
   box-shadow: 0 4px 0 #FCD34D;
-  background: #FFFBEB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+  color: #92400E;
 }
 
 .alphabet-pill {
   border-color: #C4B5FD;
   box-shadow: 0 4px 0 #A78BFA;
-  background: #F5F3FF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
   color: #6D28D9;
 }
 
-.world-action-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #A855F7 0%, #7E22CE 100%);
-  color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 900;
-  box-shadow: 0 4px 0 #581C87;
-}
-
-.world-action-btn:active {
-  transform: translateY(2px);
-}
-
 .pill-divider {
-  color: #CBD5E1;
+  color: #E2E8F0;
 }
 
 .icon-btn {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: #FFFFFF;
   border: 2.5px solid var(--card-border);
-  box-shadow: 0 4px 0 var(--card-border);
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--text-main);
-  flex: 0 0 44px;
+  box-shadow: 0 4px 0 var(--card-border), 0 6px 12px rgba(15, 23, 42, 0.04);
+  color: var(--primary-dark);
+  flex: 0 0 42px;
+  transition: transform 0.14s ease;
 }
 
 .icon-btn:active {
@@ -500,34 +685,35 @@ svg {
   border-radius: 50%;
   border: 3px solid transparent;
   pointer-events: none;
-  transition: transform 0.15s ease;
 }
 
 .parent-btn.holding .parent-ring {
   border-color: var(--accent);
-  animation: parentHoldPulse 1.15s linear forwards;
+  animation: parentHoldPulse 0.95s linear forwards;
 }
 
 @keyframes parentHoldPulse {
   0% { transform: scale(0.85); opacity: 0.4; }
-  100% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1.24); opacity: 1; }
 }
 
-/* ==================== SCREEN 2: MAP ==================== */
+/* ==================== SCREEN 2: STORYBOOK ADVENTURE MAP ==================== */
 .map-scroll-area {
   flex: 1 1 auto;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 14px 36px;
+  padding: 16px 14px 44px;
 }
 
 .map-container {
   width: 100%;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
 .map-banner {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -535,23 +721,42 @@ svg {
   border-radius: var(--radius-xl);
   background: var(--banner-grad);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-  margin-bottom: 20px;
+  box-shadow: 0 12px 28px var(--card-shadow-tint), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  margin-bottom: 22px;
+}
+
+.map-banner::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: 72px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
 }
 
 .map-buddy-wrap {
-  width: clamp(72px, 16vw, 104px);
-  height: clamp(72px, 16vw, 104px);
+  width: clamp(72px, 16vw, 102px);
+  height: clamp(72px, 16vw, 102px);
   flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 26px;
   padding: 6px;
   animation: gentleBob 2.6s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+.map-buddy-wrap:active {
+  transform: scale(0.92);
 }
 
 .map-buddy-wrap svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.14));
 }
 
 .map-banner-copy {
@@ -563,10 +768,11 @@ svg {
   display: inline-block;
   font-size: 12px;
   font-weight: 800;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.26);
-  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  margin-bottom: 5px;
 }
 
 .map-greeting {
@@ -574,13 +780,14 @@ svg {
   font-size: clamp(18px, 4.4vw, 26px);
   font-weight: 900;
   line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 
 .map-sub {
   margin: 0;
   font-size: clamp(13px, 3vw, 15px);
   font-weight: 700;
-  opacity: 0.94;
+  opacity: 0.95;
 }
 
 .speak-circle-btn {
@@ -588,20 +795,20 @@ svg {
   height: 52px;
   border-radius: 50%;
   flex: 0 0 52px;
-  background: #FFFFFF;
-  color: var(--primary);
-  font-size: 24px;
-  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  color: var(--primary-dark);
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16), 0 8px 16px rgba(15, 23, 42, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.14s ease;
 }
 
 .speak-circle-btn:active {
-  transform: scale(0.93) translateY(2px);
+  transform: scale(0.92) translateY(2px);
 }
 
-/* World Sections */
+/* World Chapters with Per-Island Color Accents */
 .map-worlds-list {
   display: flex;
   flex-direction: column;
@@ -609,39 +816,82 @@ svg {
 }
 
 .world-section {
-  background: rgba(255, 255, 255, 0.78);
-  border: 3px solid rgba(255, 255, 255, 0.95);
+  position: relative;
+  background: rgba(255, 255, 255, 0.84);
+  border: 3px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--radius-xl);
-  padding: 16px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  padding: 16px 16px 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
 }
+
+.world-section.world-accent-1 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 249, 255, 0.88) 100%); }
+.world-section.world-accent-2 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 253, 245, 0.88) 100%); }
+.world-section.world-accent-3 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 247, 237, 0.9) 100%); }
+body[data-theme="girl"] .world-section.world-accent-3 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 242, 248, 0.92) 100%); }
+.world-section.world-accent-4 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 243, 255, 0.9) 100%); }
+.world-section.world-accent-5 { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 251, 235, 0.92) 100%); }
 
 .world-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 14px;
   padding: 0 4px;
 }
 
-.world-title {
-  margin: 0;
-  font-size: clamp(17px, 4vw, 22px);
-  font-weight: 900;
-  color: var(--text-main);
+.world-title-group {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+.world-title {
+  margin: 0;
+  font-size: clamp(16px, 4vw, 21px);
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.world-progress-pill {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-sub);
+  border: 1.5px solid #E2E8F0;
+  white-space: nowrap;
 }
 
 .world-badge {
   font-size: 12px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: var(--surface-soft);
+  background: #FFFFFF;
   color: var(--primary-dark);
   border: 1.5px solid var(--card-border);
+  white-space: nowrap;
+}
+
+.world-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #A855F7 0%, #7E22CE 100%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #581C87, inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.world-action-btn:active {
+  transform: translateY(2px);
 }
 
 .level-grid {
@@ -652,6 +902,7 @@ svg {
 
 .level-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -660,9 +911,24 @@ svg {
   border-radius: var(--radius-lg);
   background: #FFFFFF;
   border: 3px solid var(--card-border);
-  box-shadow: 0 6px 0 var(--card-border);
-  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
-  min-height: 158px;
+  box-shadow: 0 6px 0 var(--card-border), 0 10px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  min-height: 164px;
+}
+
+.level-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.level-card:hover:not(.locked) {
+  transform: translateY(-3px);
 }
 
 .level-card:active:not(.locked) {
@@ -672,12 +938,14 @@ svg {
 
 .level-card.is-current {
   border-color: var(--accent);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
   box-shadow: 0 7px 0 var(--accent-shadow), 0 0 0 4px rgba(255, 138, 30, 0.18);
-  animation: currentPulse 2.2s ease-in-out infinite;
+  animation: currentPulse 2.3s ease-in-out infinite;
 }
 
 body[data-theme="girl"] .level-card.is-current {
-  box-shadow: 0 7px 0 var(--accent-shadow), 0 0 0 4px rgba(168, 85, 247, 0.2);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+  box-shadow: 0 7px 0 var(--accent-shadow), 0 0 0 4px rgba(168, 85, 247, 0.18);
 }
 
 @keyframes currentPulse {
@@ -687,17 +955,21 @@ body[data-theme="girl"] .level-card.is-current {
 
 .level-card.is-done {
   border-color: #6EE7B7;
-  box-shadow: 0 6px 0 #34D399;
+  box-shadow: 0 6px 0 #34D399, 0 10px 18px rgba(16, 185, 129, 0.1);
   background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
 }
 
+/* Locked cards stay readable so kids can peek at upcoming cute illustrations */
 .level-card.locked {
-  opacity: 0.62;
-  filter: grayscale(0.45);
+  opacity: 0.72;
   background: #F8FAFC;
   border-color: #CBD5E1;
   box-shadow: 0 5px 0 #CBD5E1;
   cursor: not-allowed;
+}
+
+.level-card.locked .level-icon-wrap {
+  filter: saturate(0.45);
 }
 
 .level-num-pill {
@@ -710,6 +982,7 @@ body[data-theme="girl"] .level-card.is-current {
   border-radius: 999px;
   background: var(--primary);
   color: #FFFFFF;
+  z-index: 1;
 }
 
 .level-card.locked .level-num-pill {
@@ -722,16 +995,38 @@ body[data-theme="girl"] .level-card.is-current {
   right: 8px;
   font-size: 10px;
   font-weight: 900;
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: #FEF3C7;
   color: #B45309;
+  border: 1px solid #FDE68A;
+  z-index: 1;
 }
 
+.level-lock-pill {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(241, 245, 249, 0.95);
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  z-index: 2;
+}
+.level-lock-pill svg { width: 100%; height: 100%; }
+
 .level-icon-wrap {
-  width: 68px;
-  height: 68px;
-  margin: 14px 0 6px;
+  width: 72px;
+  height: 72px;
+  margin: 16px 0 8px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--halo-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -740,6 +1035,7 @@ body[data-theme="girl"] .level-card.is-current {
 .level-icon-wrap svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.1));
 }
 
 .level-title-zh {
@@ -756,27 +1052,27 @@ body[data-theme="girl"] .level-card.is-current {
   margin-top: 2px;
 }
 
+.level-play-tag {
+  margin-top: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--accent-shadow);
+}
+
 .level-stars-row {
   margin-top: 8px;
   display: flex;
-  gap: 4px;
-  font-size: 16px;
+  gap: 3px;
 }
-
-.level-stars-row .dim {
-  opacity: 0.25;
-  filter: grayscale(1);
+.level-stars-row .lv-star {
+  width: 18px;
+  height: 18px;
 }
-
-.level-lock-badge {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  pointer-events: none;
-}
+.level-stars-row .lv-star svg { width: 100%; height: 100%; }
 
 /* ==================== SCREEN 3: GAMEPLAY STAGE ==================== */
 .play-progress-wrap {
@@ -793,18 +1089,19 @@ body[data-theme="girl"] .level-card.is-current {
   font-weight: 900;
   color: var(--primary-dark);
   background: var(--surface-soft);
-  padding: 2px 12px;
+  padding: 3px 14px;
   border-radius: 999px;
   border: 1.5px solid var(--card-border);
 }
 
 .play-progress-bar {
   width: 100%;
-  height: 12px;
+  height: 13px;
   border-radius: 999px;
   background: #E2E8F0;
   overflow: hidden;
   border: 2px solid #FFFFFF;
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
 }
 
 .play-progress-fill {
@@ -812,29 +1109,32 @@ body[data-theme="girl"] .level-card.is-current {
   width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
-  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .play-stars-hud {
   display: flex;
-  gap: 3px;
-  font-size: 19px;
+  align-items: center;
+  gap: 4px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #FFFBEB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
   border: 2px solid #FDE68A;
+  box-shadow: 0 3px 0 #FCD34D;
 }
 
 .hud-star {
-  opacity: 0.34;
-  filter: grayscale(1);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.hud-star svg { width: 100%; height: 100%; }
 
 .hud-star.lit {
-  opacity: 1;
-  filter: none;
   transform: scale(1.18);
+  animation: starPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .play-main {
@@ -843,7 +1143,7 @@ body[data-theme="girl"] .level-card.is-current {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px 16px;
+  padding: 12px 14px 18px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   width: 100%;
@@ -851,26 +1151,35 @@ body[data-theme="girl"] .level-card.is-current {
   margin: 0 auto;
 }
 
-/* Prompt Bar with Mascot + Big Audio Button */
+/* Prompt Bar with Interactive Pokeable Mascot + Glossy Vector Speaker Button */
 .stage-prompt-bar {
   width: 100%;
-  max-width: 720px;
+  max-width: 740px;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 3px solid var(--card-border);
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 10px 14px;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
-  margin-bottom: 12px;
+  box-shadow: 0 7px 0 var(--card-border), 0 12px 24px var(--card-shadow-tint);
+  margin-bottom: 14px;
   flex: 0 0 auto;
 }
 
 .prompt-buddy {
-  width: clamp(54px, 12vw, 76px);
-  height: clamp(54px, 12vw, 76px);
+  width: clamp(56px, 12vw, 76px);
+  height: clamp(56px, 12vw, 76px);
   flex: 0 0 auto;
+  border-radius: 20px;
+  padding: 3px;
+  background: var(--halo-bg);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.prompt-buddy:active {
+  transform: scale(0.92);
 }
 
 .prompt-buddy svg {
@@ -897,7 +1206,7 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 .prompt-en {
-  font-size: clamp(18px, 4.8vw, 28px);
+  font-size: clamp(19px, 4.8vw, 28px);
   font-weight: 900;
   color: var(--text-main);
   line-height: 1.2;
@@ -907,18 +1216,18 @@ body[data-theme="girl"] .level-card.is-current {
   font-size: clamp(12px, 3vw, 15px);
   font-weight: 700;
   color: var(--text-sub);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .prompt-speak-btn {
-  width: clamp(54px, 12vw, 66px);
-  height: clamp(54px, 12vw, 66px);
+  position: relative;
+  width: clamp(52px, 12vw, 64px);
+  height: clamp(52px, 12vw, 64px);
   border-radius: 50%;
   flex: 0 0 auto;
   background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
-  box-shadow: 0 5px 0 var(--primary-shadow);
+  box-shadow: 0 5px 0 var(--primary-shadow), inset 0 2px 0 rgba(255, 255, 255, 0.4);
   color: #FFFFFF;
-  font-size: clamp(24px, 6vw, 30px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -926,42 +1235,67 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 .prompt-speak-btn:active {
-  transform: translateY(3px) scale(0.95);
+  transform: translateY(3px) scale(0.94);
   box-shadow: 0 2px 0 var(--primary-shadow);
 }
 
 .prompt-speak-btn.speaking {
-  animation: speakPulse 0.65s ease-in-out infinite;
+  animation: speakPulse 0.72s ease-in-out infinite;
 }
 
 @keyframes speakPulse {
   0%, 100% { transform: scale(1); box-shadow: 0 5px 0 var(--primary-shadow), 0 0 0 0 rgba(14, 165, 233, 0.45); }
-  50% { transform: scale(1.07); box-shadow: 0 5px 0 var(--primary-shadow), 0 0 0 12px rgba(14, 165, 233, 0); }
+  50% { transform: scale(1.07); box-shadow: 0 5px 0 var(--primary-shadow), 0 0 0 13px rgba(14, 165, 233, 0); }
+}
+
+body[data-theme="girl"] .prompt-speak-btn.speaking {
+  animation: speakPulseGirl 0.72s ease-in-out infinite;
+}
+
+@keyframes speakPulseGirl {
+  0%, 100% { transform: scale(1); box-shadow: 0 5px 0 var(--primary-shadow), 0 0 0 0 rgba(236, 72, 153, 0.45); }
+  50% { transform: scale(1.07); box-shadow: 0 5px 0 var(--primary-shadow), 0 0 0 13px rgba(236, 72, 153, 0); }
 }
 
 /* ==================== PHASE 1: WORD DISCOVERY GRID ==================== */
 .discover-grid {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: clamp(10px, 2.6vw, 18px);
+  gap: clamp(12px, 2.6vw, 18px);
   margin: auto 0;
 }
 
 .word-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(12px, 2.5vw, 18px) 10px;
-  min-height: clamp(126px, 22vh, 178px);
+  min-height: clamp(130px, 22vh, 186px);
   border-radius: var(--radius-lg);
   background: #FFFFFF;
   border: 3.5px solid var(--card-border);
-  box-shadow: 0 7px 0 var(--card-border), 0 10px 18px rgba(15, 23, 42, 0.06);
-  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+  box-shadow: 0 7px 0 var(--card-border), 0 12px 22px var(--card-shadow-tint);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.word-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.word-card:hover {
+  transform: translateY(-2px);
 }
 
 .word-card:active {
@@ -971,7 +1305,7 @@ body[data-theme="girl"] .level-card.is-current {
 
 .word-card.heard {
   border-color: #34D399;
-  box-shadow: 0 7px 0 #10B981;
+  box-shadow: 0 7px 0 #10B981, 0 12px 22px rgba(16, 185, 129, 0.16);
   background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
 }
 
@@ -986,28 +1320,29 @@ body[data-theme="girl"] .level-card.is-current {
 
 .word-card.hint-glow {
   border-color: #FBBF24 !important;
-  box-shadow: 0 7px 0 #D97706, 0 0 0 6px rgba(251, 191, 36, 0.35) !important;
+  box-shadow: 0 7px 0 #D97706, 0 0 0 6px rgba(251, 191, 36, 0.36) !important;
   animation: hintBounce 1s ease-in-out infinite;
 }
 
 .word-card-check {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 9px;
+  right: 9px;
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #10B981;
+  background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
   color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 900;
+  padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 3px 6px rgba(16, 185, 129, 0.28);
   opacity: 0;
   transform: scale(0.4);
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.word-card-check svg { width: 100%; height: 100%; }
 
 .word-card.heard .word-card-check {
   opacity: 1;
@@ -1015,20 +1350,28 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 .word-card-art {
-  width: clamp(68px, 16vw, 102px);
-  height: clamp(68px, 16vw, 102px);
+  position: relative;
+  z-index: 1;
+  width: clamp(74px, 16vw, 108px);
+  height: clamp(74px, 16vw, 108px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--halo-bg) 0%, rgba(255, 255, 255, 0) 74%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 6px;
+  padding: 4px;
 }
 
 .word-card-art svg {
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.09));
 }
 
 .word-card-label {
+  position: relative;
+  z-index: 1;
   font-size: clamp(17px, 4.4vw, 24px);
   font-weight: 900;
   color: var(--text-main);
@@ -1036,6 +1379,8 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 .word-card-sub {
+  position: relative;
+  z-index: 1;
   font-size: clamp(12px, 2.8vw, 14px);
   font-weight: 700;
   color: var(--text-sub);
@@ -1044,7 +1389,7 @@ body[data-theme="girl"] .level-card.is-current {
 
 @keyframes cardPop {
   0% { transform: scale(1); }
-  45% { transform: scale(1.1); }
+  45% { transform: scale(1.09); }
   100% { transform: scale(1); }
 }
 
@@ -1064,7 +1409,7 @@ body[data-theme="girl"] .level-card.is-current {
 /* ==================== PHASE 2: FIND IT GRID ==================== */
 .quiz-grid {
   width: 100%;
-  max-width: 780px;
+  max-width: 800px;
   display: grid;
   gap: clamp(12px, 3vw, 22px);
   margin: auto 0;
@@ -1079,12 +1424,12 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 .quiz-card {
-  min-height: clamp(150px, 27vh, 230px);
+  min-height: clamp(154px, 27vh, 234px);
 }
 
 .quiz-card .word-card-art {
-  width: clamp(86px, 20vw, 130px);
-  height: clamp(86px, 20vw, 130px);
+  width: clamp(88px, 20vw, 132px);
+  height: clamp(88px, 20vw, 132px);
 }
 
 /* ==================== PHASE 3A: FEED THE BUDDY ==================== */
@@ -1105,41 +1450,43 @@ body[data-theme="girl"] .level-card.is-current {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   border: 3.5px dashed var(--primary);
   border-radius: 32px;
-  padding: 14px 26px;
+  padding: 14px 28px;
   width: 100%;
   max-width: 440px;
+  box-shadow: 0 10px 24px var(--card-shadow-tint);
 }
 
 .feed-buddy-svg {
-  width: clamp(110px, 26vw, 155px);
-  height: clamp(110px, 26vw, 155px);
+  width: clamp(112px, 26vw, 156px);
+  height: clamp(112px, 26vw, 156px);
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .feed-buddy-svg.munching {
-  animation: munchAnim 0.55s ease-in-out 2;
+  animation: munchAnim 0.52s ease-in-out 2;
 }
 
 @keyframes munchAnim {
   0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.14) rotate(5deg); }
+  50% { transform: scale(1.15) rotate(6deg); }
 }
 
 .feed-want-bubble {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #FEF3C7;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
   color: #92400E;
   font-weight: 900;
   font-size: clamp(15px, 3.8vw, 20px);
-  padding: 6px 16px;
+  padding: 6px 18px;
   border-radius: 999px;
   margin-bottom: 6px;
-  box-shadow: 0 3px 0 #FDE68A;
+  border: 2px solid #FDE68A;
+  box-shadow: 0 3px 0 #FCD34D;
 }
 
 .feed-tray {
@@ -1149,35 +1496,35 @@ body[data-theme="girl"] .level-card.is-current {
   gap: clamp(10px, 2.6vw, 18px);
 }
 
-/* ==================== PHASE 3B: BUBBLE / BALLOON POP ==================== */
+/* ==================== PHASE 3B: IRIDESCENT BUBBLE POP ==================== */
 .bubble-arena {
   position: relative;
   width: 100%;
   max-width: 820px;
   flex: 1 1 auto;
   min-height: 280px;
-  border-radius: 30px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.85) 100%);
-  border: 3px solid rgba(255, 255, 255, 0.95);
-  box-shadow: inset 0 6px 20px rgba(15, 23, 42, 0.05);
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.88) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 8px 24px rgba(15, 23, 42, 0.04), 0 10px 24px var(--card-shadow-tint);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-evenly;
   align-content: space-evenly;
-  padding: 14px;
-  gap: 12px;
+  padding: 16px;
+  gap: 14px;
   overflow: hidden;
 }
 
 .bubble-btn {
   position: relative;
-  width: clamp(108px, 26vw, 152px);
-  height: clamp(108px, 26vw, 152px);
+  width: clamp(112px, 26vw, 156px);
+  height: clamp(112px, 26vw, 156px);
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(186, 230, 253, 0.75) 100%);
-  border: 4px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 12px 22px rgba(14, 165, 233, 0.18), inset -6px -8px 14px rgba(14, 165, 233, 0.15);
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.99) 0%, rgba(240, 249, 255, 0.86) 52%, rgba(186, 230, 253, 0.78) 86%, rgba(196, 181, 253, 0.55) 100%);
+  border: 4px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 26px rgba(14, 165, 233, 0.2), inset -7px -9px 16px rgba(56, 189, 248, 0.2), inset 6px 6px 14px rgba(255, 255, 255, 0.9);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1188,8 +1535,8 @@ body[data-theme="girl"] .level-card.is-current {
 }
 
 body[data-theme="girl"] .bubble-btn {
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 240, 248, 0.82) 55%, rgba(249, 168, 212, 0.6) 100%);
-  box-shadow: 0 12px 22px rgba(236, 72, 153, 0.18), inset -6px -8px 14px rgba(236, 72, 153, 0.14);
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.99) 0%, rgba(255, 242, 249, 0.88) 52%, rgba(251, 207, 232, 0.72) 86%, rgba(216, 180, 254, 0.55) 100%);
+  box-shadow: 0 14px 26px rgba(236, 72, 153, 0.2), inset -7px -9px 16px rgba(244, 114, 182, 0.2), inset 6px 6px 14px rgba(255, 255, 255, 0.9);
 }
 
 .bubble-btn:nth-child(2n) { animation-delay: -1.1s; animation-duration: 3.6s; }
@@ -1198,19 +1545,17 @@ body[data-theme="girl"] .bubble-btn {
 .bubble-btn::after {
   content: "";
   position: absolute;
-  top: 14%;
-  left: 20%;
-  width: 24%;
+  top: 13%;
+  left: 19%;
+  width: 26%;
   height: 13%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   transform: rotate(-28deg);
   pointer-events: none;
 }
 
-.bubble-btn:active {
-  transform: scale(0.9);
-}
+.bubble-btn:active { transform: scale(0.9); }
 
 .bubble-btn.popped {
   animation: bubblePopOut 0.32s ease-out forwards !important;
@@ -1222,18 +1567,11 @@ body[data-theme="girl"] .bubble-btn {
 }
 
 .bubble-btn.hint-glow {
-  box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.55), 0 12px 24px rgba(217, 119, 6, 0.25);
+  box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.55), 0 14px 26px rgba(217, 119, 6, 0.28);
 }
 
-.bubble-art {
-  width: 66%;
-  height: 66%;
-}
-
-.bubble-art svg {
-  width: 100%;
-  height: 100%;
-}
+.bubble-art { width: 68%; height: 68%; }
+.bubble-art svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.1)); }
 
 @keyframes bubbleFloat {
   0% { transform: translateY(8px) rotate(-2deg); }
@@ -1242,7 +1580,7 @@ body[data-theme="girl"] .bubble-btn {
 
 @keyframes bubblePopOut {
   0% { transform: scale(1); opacity: 1; }
-  45% { transform: scale(1.32); opacity: 0.9; }
+  45% { transform: scale(1.34); opacity: 0.92; }
   100% { transform: scale(0.1); opacity: 0; }
 }
 
@@ -1262,11 +1600,11 @@ body[data-theme="girl"] .bubble-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 24px;
+  padding: 10px 26px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 3px solid var(--accent);
-  box-shadow: 0 5px 0 var(--accent-shadow);
+  box-shadow: 0 5px 0 var(--accent-shadow), 0 10px 20px rgba(15, 23, 42, 0.06);
   font-size: clamp(20px, 5vw, 30px);
   font-weight: 900;
   color: var(--accent-dark);
@@ -1282,26 +1620,22 @@ body[data-theme="girl"] .bubble-btn {
 }
 
 .count-token {
-  width: clamp(82px, 21vw, 122px);
-  height: clamp(82px, 21vw, 122px);
-  border-radius: 26px;
+  width: clamp(84px, 21vw, 124px);
+  height: clamp(84px, 21vw, 124px);
+  border-radius: 28px;
   background: #FFFFFF;
   border: 3.5px solid var(--card-border);
-  box-shadow: 0 7px 0 var(--card-border);
+  box-shadow: 0 7px 0 var(--card-border), 0 10px 18px var(--card-shadow-tint);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
-.count-token svg {
-  width: 100%;
-  height: 100%;
-}
+.count-token svg { width: 100%; height: 100%; }
 
 .count-token.counted {
-  background: #FEF3C7;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
   border-color: #FBBF24;
   box-shadow: 0 5px 0 #D97706;
   transform: scale(1.08) translateY(-6px);
@@ -1310,18 +1644,20 @@ body[data-theme="girl"] .bubble-btn {
 
 .count-num-badge {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 30px;
-  height: 30px;
+  top: -9px;
+  right: -9px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
   color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
   font-size: 16px;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
 }
 
 /* ==================== PHASE 3D: TOUCH BODY TPR ==================== */
@@ -1338,12 +1674,12 @@ body[data-theme="girl"] .bubble-btn {
 
 .body-stage-box {
   position: relative;
-  width: min(86vw, 340px);
-  height: min(86vw, 340px);
-  background: rgba(255, 255, 255, 0.9);
+  width: min(86vw, 348px);
+  height: min(86vw, 348px);
+  background: rgba(255, 255, 255, 0.94);
   border: 4px solid var(--card-border);
   border-radius: 36px;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 0 var(--card-border), 0 16px 30px var(--card-shadow-tint);
   padding: 10px;
 }
 
@@ -1364,7 +1700,7 @@ body[data-theme="girl"] .bubble-btn {
 
 .body-hotspot.hint-glow {
   border-color: #F59E0B;
-  background: rgba(251, 191, 36, 0.25);
+  background: rgba(251, 191, 36, 0.26);
   animation: hintBounce 0.9s infinite;
 }
 
@@ -1393,17 +1729,17 @@ body[data-theme="girl"] .bubble-btn {
 
 .sentence-board {
   width: 100%;
-  max-width: 640px;
+  max-width: 650px;
   background: #FFFFFF;
   border: 4px solid var(--card-border);
   border-radius: 28px;
-  padding: 16px 18px;
+  padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 8px 0 var(--card-border);
+  box-shadow: 0 8px 0 var(--card-border), 0 14px 26px var(--card-shadow-tint);
 }
 
 .sentence-chip {
@@ -1417,15 +1753,15 @@ body[data-theme="girl"] .bubble-btn {
 
 .sentence-slot {
   min-width: 96px;
-  height: 74px;
-  border-radius: 20px;
+  height: 76px;
+  border-radius: 22px;
   border: 3.5px dashed var(--accent);
   background: #FFFBEB;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 6px 12px;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 900;
   color: var(--accent);
 }
@@ -1438,10 +1774,7 @@ body[data-theme="girl"] .bubble-btn {
   animation: cardPop 0.4s ease;
 }
 
-.sentence-slot svg {
-  width: 56px;
-  height: 56px;
-}
+.sentence-slot svg { width: 58px; height: 58px; }
 
 /* ==================== PHASE 3F: PHONICS LETTER-PICTURE MATCH ==================== */
 .phonics-arena {
@@ -1458,12 +1791,12 @@ body[data-theme="girl"] .bubble-btn {
 .phonics-letter-stage {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   background: #FFFFFF;
   border: 4px solid var(--card-border);
-  border-radius: 28px;
-  padding: 14px 24px;
-  box-shadow: 0 8px 0 var(--card-border);
+  border-radius: 30px;
+  padding: 14px 26px;
+  box-shadow: 0 8px 0 var(--card-border), 0 14px 26px var(--card-shadow-tint);
 }
 
 .phonics-big-badge {
@@ -1472,22 +1805,14 @@ body[data-theme="girl"] .bubble-btn {
   flex: 0 0 auto;
   animation: gentleBob 2.4s ease-in-out infinite;
 }
+.phonics-big-badge svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.12)); }
 
-.phonics-big-badge svg {
-  width: 100%;
-  height: 100%;
-}
-
-.phonics-stage-hint {
-  text-align: left;
-}
-
+.phonics-stage-hint { text-align: left; }
 .phonics-stage-title {
-  font-size: clamp(20px, 5vw, 30px);
+  font-size: clamp(22px, 5vw, 32px);
   font-weight: 900;
   color: var(--primary-dark);
 }
-
 .phonics-stage-sub {
   font-size: clamp(13px, 3vw, 15px);
   font-weight: 700;
@@ -1496,43 +1821,36 @@ body[data-theme="girl"] .bubble-btn {
 }
 
 /* ==================== A-Z ALPHABET SOUNDBOARD MODAL ==================== */
-.alphabet-card {
-  max-width: 740px;
-}
+.alphabet-card { max-width: 740px; }
 
 .az-preview-banner {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--surface-soft);
   border: 3px solid var(--card-border);
   margin-bottom: 14px;
 }
 
 .az-preview-art {
-  width: 72px;
-  height: 72px;
-  flex: 0 0 72px;
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
 }
+.az-preview-art svg { width: 100%; height: 100%; }
 
-.az-preview-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-.az-preview-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
+.az-preview-copy { flex: 1 1 auto; min-width: 0; }
 .az-preview-en {
   font-size: clamp(18px, 4.6vw, 24px);
   font-weight: 900;
   color: var(--primary-dark);
 }
-
 .az-preview-zh {
   font-size: 13px;
   font-weight: 700;
@@ -1542,41 +1860,37 @@ body[data-theme="girl"] .bubble-btn {
 
 .az-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
   gap: 9px;
 }
 
 .az-tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 8px 4px;
-  border-radius: 16px;
+  border-radius: 18px;
   color: #FFFFFF;
   font-weight: 900;
-  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.34);
   transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
   min-height: 66px;
 }
 
-.az-tile:active {
-  transform: scale(0.92) translateY(2px);
-}
+.az-tile:active { transform: scale(0.92) translateY(2px); }
 
 .az-tile.active-letter {
-  box-shadow: 0 0 0 4px #FDE047, 0 4px 0 rgba(15, 23, 42, 0.22);
+  box-shadow: 0 0 0 4px #FDE047, 0 5px 0 rgba(15, 23, 42, 0.24);
   transform: scale(1.06);
 }
 
-.az-tile-letter {
-  font-size: 22px;
-  line-height: 1.1;
-}
-
+.az-tile-letter { font-size: 22px; line-height: 1.1; }
 .az-tile-word {
   font-size: 10px;
-  opacity: 0.94;
+  opacity: 0.95;
   margin-top: 2px;
   max-width: 100%;
   overflow: hidden;
@@ -1603,7 +1917,7 @@ body[data-theme="girl"] .bubble-btn {
   border: 4px solid var(--card-border);
   border-radius: 32px;
   padding: 20px 18px;
-  box-shadow: 0 10px 0 var(--card-border);
+  box-shadow: 0 10px 0 var(--card-border), 0 16px 28px var(--card-shadow-tint);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1613,12 +1927,11 @@ body[data-theme="girl"] .bubble-btn {
 .speak-card-art {
   width: clamp(104px, 24vw, 150px);
   height: clamp(104px, 24vw, 150px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--halo-bg) 0%, rgba(255, 255, 255, 0) 74%);
+  padding: 8px;
 }
-
-.speak-card-art svg {
-  width: 100%;
-  height: 100%;
-}
+.speak-card-art svg { width: 100%; height: 100%; }
 
 .speak-phrase {
   font-size: clamp(22px, 5.5vw, 34px);
@@ -1632,24 +1945,31 @@ body[data-theme="girl"] .bubble-btn {
   color: var(--text-sub);
 }
 
+.mic-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .mic-btn {
   position: relative;
-  width: clamp(92px, 22vw, 118px);
-  height: clamp(92px, 22vw, 118px);
+  width: clamp(92px, 22vw, 116px);
+  height: clamp(92px, 22vw, 116px);
   border-radius: 50%;
   background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
-  box-shadow: 0 8px 0 var(--accent-shadow), 0 14px 28px rgba(234, 88, 12, 0.28);
+  box-shadow: 0 8px 0 var(--accent-shadow), 0 16px 30px rgba(234, 88, 12, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
-  font-size: clamp(38px, 9vw, 48px);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.16s ease;
 }
+.mic-btn svg { width: 46%; height: 46%; }
 
 .mic-btn:active, .mic-btn.recording {
   transform: scale(1.08);
-  box-shadow: 0 4px 0 var(--accent-shadow), 0 0 0 16px rgba(255, 138, 30, 0.25);
+  box-shadow: 0 4px 0 var(--accent-shadow), 0 0 0 18px rgba(255, 138, 30, 0.22), 0 0 0 34px rgba(255, 138, 30, 0.1);
 }
 
 .voice-waves {
@@ -1665,8 +1985,7 @@ body[data-theme="girl"] .bubble-btn {
   height: 10px;
   border-radius: 99px;
   background: var(--primary);
-  opacity: 0.35;
-  transition: height 0.15s ease;
+  opacity: 0.32;
 }
 
 .voice-waves.active span {
@@ -1692,7 +2011,7 @@ body[data-theme="girl"] .bubble-btn {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding-top: 10px;
+  padding-top: 12px;
   flex: 0 0 auto;
 }
 
@@ -1700,7 +2019,7 @@ body[data-theme="girl"] .bubble-btn {
   min-height: 54px;
   padding: 12px 26px;
   border-radius: 999px;
-  font-size: clamp(16px, 4vw, 20px);
+  font-size: clamp(16px, 4vw, 19px);
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -1716,7 +2035,7 @@ body[data-theme="girl"] .bubble-btn {
 .big-btn-primary {
   background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
   color: #FFFFFF;
-  box-shadow: 0 6px 0 var(--accent-shadow);
+  box-shadow: 0 6px 0 var(--accent-shadow), 0 10px 20px rgba(15, 23, 42, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.35);
   flex: 1 1 auto;
   max-width: 340px;
 }
@@ -1743,8 +2062,8 @@ body[data-theme="girl"] .bubble-btn {
   inset: 0;
   z-index: 800;
   background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1764,9 +2083,9 @@ body[data-theme="girl"] .bubble-btn {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   background: #FFFFFF;
-  border-radius: 30px;
-  padding: 20px;
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+  border-radius: 32px;
+  padding: 22px;
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.3);
   border: 4px solid var(--card-border);
 }
 
@@ -1796,32 +2115,65 @@ body[data-theme="girl"] .bubble-btn {
   justify-content: center;
 }
 
-/* Victory Modal */
+/* Victory Celebration Modal with Spinning Sunburst */
 .victory-card {
   text-align: center;
-  max-width: 440px;
-  padding: 24px 20px;
+  max-width: 450px;
+  padding: 26px 20px 24px;
   overflow: hidden;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 55%, var(--surface-soft) 100%);
+}
+
+.victory-rays {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  margin-left: -240px;
+  background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.22) 0deg 15deg, transparent 15deg 30deg);
+  border-radius: 50%;
+  animation: raysSpin 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes raysSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.victory-content {
+  position: relative;
+  z-index: 1;
 }
 
 .victory-stars {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  font-size: 46px;
-  margin-bottom: 8px;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .v-star {
-  display: inline-block;
-  animation: starPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  animation: starPopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
+.v-star svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 6px rgba(217, 119, 6, 0.25)); }
 
-.v-star:nth-child(2) { animation-delay: 0.16s; font-size: 56px; transform: translateY(-6px); }
+.v-star:nth-child(2) {
+  animation-delay: 0.16s;
+  width: 66px;
+  height: 66px;
+  transform: translateY(-6px);
+}
 .v-star:nth-child(3) { animation-delay: 0.32s; }
 
 @keyframes starPopIn {
-  from { transform: scale(0) rotate(-30deg); opacity: 0; }
+  from { transform: scale(0) rotate(-32deg); opacity: 0; }
   to { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
@@ -1833,37 +2185,49 @@ body[data-theme="girl"] .bubble-btn {
 }
 
 .victory-sub {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 15px;
   font-weight: 700;
   color: var(--text-sub);
 }
 
 .victory-sticker-box {
-  background: var(--surface-soft);
+  background: rgba(255, 255, 255, 0.94);
   border: 3px dashed var(--star);
-  border-radius: 24px;
-  padding: 14px;
-  margin-bottom: 18px;
+  border-radius: 26px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.victory-buddy-cheer {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  animation: gentleBob 1.9s ease-in-out infinite;
+}
+.victory-buddy-cheer svg { width: 100%; height: 100%; }
+
+.victory-sticker-main {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .victory-sticker-art {
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   animation: gentleBob 2.2s ease-in-out infinite;
+  animation-delay: -0.6s;
 }
-
-.victory-sticker-art svg {
-  width: 100%;
-  height: 100%;
-}
+.victory-sticker-art svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.12)); }
 
 .victory-sticker-name {
   margin-top: 6px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 900;
   color: #B45309;
 }
@@ -1875,10 +2239,7 @@ body[data-theme="girl"] .bubble-btn {
 }
 
 /* Sticker Album */
-.album-card {
-  max-width: 680px;
-}
-
+.album-card { max-width: 680px; }
 .album-desc {
   margin: 0 0 14px;
   font-size: 14px;
@@ -1888,7 +2249,7 @@ body[data-theme="girl"] .bubble-btn {
 
 .sticker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 12px;
 }
 
@@ -1897,78 +2258,49 @@ body[data-theme="girl"] .bubble-btn {
   flex-direction: column;
   align-items: center;
   padding: 12px 8px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface-soft);
   border: 2.5px solid var(--card-border);
   text-align: center;
+  transition: transform 0.15s ease;
 }
 
 .sticker-tile.unlocked {
-  background: #FFFBEB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
   border-color: #FCD34D;
   box-shadow: 0 4px 0 #FBBF24;
 }
 
+.sticker-tile.unlocked:active { transform: scale(0.95); }
+
 .sticker-tile.locked {
-  opacity: 0.55;
-  filter: grayscale(1);
+  opacity: 0.58;
+  filter: grayscale(0.85);
 }
 
-.sticker-tile-art {
-  width: 68px;
-  height: 68px;
-  margin-bottom: 6px;
-}
-
-.sticker-tile-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-.sticker-tile-label {
-  font-size: 13px;
-  font-weight: 800;
-}
+.sticker-tile-art { width: 68px; height: 68px; margin-bottom: 6px; }
+.sticker-tile-art svg { width: 100%; height: 100%; }
+.sticker-tile-label { font-size: 13px; font-weight: 800; }
 
 /* Parent Modal */
-.parent-card {
-  max-width: 600px;
-}
-
+.parent-card { max-width: 600px; }
 .parent-stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-bottom: 16px;
 }
-
 .stat-box {
   background: var(--surface-soft);
   border: 2px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 10px 8px;
   text-align: center;
 }
+.stat-num { font-size: 22px; font-weight: 900; color: var(--primary-dark); }
+.stat-label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
 
-.stat-num {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--primary-dark);
-}
-
-.stat-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-sub);
-}
-
-.setting-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
+.setting-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
 .setting-row {
   display: flex;
   align-items: center;
@@ -1979,19 +2311,8 @@ body[data-theme="girl"] .bubble-btn {
   border-radius: 16px;
   border: 1.5px solid #E2E8F0;
 }
-
-.setting-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: #1E293B;
-}
-
-.setting-note {
-  font-size: 12px;
-  color: #64748B;
-  margin-top: 2px;
-}
-
+.setting-title { font-size: 14px; font-weight: 800; color: #1E293B; }
+.setting-note { font-size: 12px; color: #64748B; margin-top: 2px; }
 .setting-select {
   padding: 7px 10px;
   border-radius: 12px;
@@ -2010,13 +2331,7 @@ body[data-theme="girl"] .bubble-btn {
   height: 28px;
   flex: 0 0 50px;
 }
-
-.toggle-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
 .toggle-slider {
   position: absolute;
   inset: 0;
@@ -2025,7 +2340,6 @@ body[data-theme="girl"] .bubble-btn {
   transition: 0.25s;
   cursor: pointer;
 }
-
 .toggle-slider::before {
   content: "";
   position: absolute;
@@ -2038,19 +2352,10 @@ body[data-theme="girl"] .bubble-btn {
   transition: 0.25s;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
+.toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
 
-.toggle-switch input:checked + .toggle-slider {
-  background: var(--primary);
-}
-
-.toggle-switch input:checked + .toggle-slider::before {
-  transform: translateX(22px);
-}
-
-.parent-words-section {
-  margin-bottom: 16px;
-}
-
+.parent-words-section { margin-bottom: 16px; }
 .parent-word-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2059,7 +2364,6 @@ body[data-theme="girl"] .bubble-btn {
   max-height: 120px;
   overflow-y: auto;
 }
-
 .word-chip-btn {
   padding: 5px 10px;
   border-radius: 999px;
@@ -2069,14 +2373,7 @@ body[data-theme="girl"] .bubble-btn {
   font-weight: 800;
   color: var(--primary-dark);
 }
-
-.parent-footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: space-between;
-}
-
+.parent-footer-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
 .small-btn {
   padding: 9px 14px;
   border-radius: 12px;
@@ -2085,29 +2382,12 @@ body[data-theme="girl"] .bubble-btn {
   font-weight: 800;
   font-size: 13px;
 }
-
-.small-btn-danger {
-  background: #FEE2E2;
-  color: #B91C1C;
-}
+.small-btn-danger { background: #FEE2E2; color: #B91C1C; }
 
 /* Eye-care Modal */
-.eyecare-card {
-  text-align: center;
-  max-width: 420px;
-  padding: 26px 20px;
-}
-
-.eyecare-art {
-  width: 124px;
-  height: 124px;
-  margin: 0 auto 10px;
-}
-
-.eyecare-art svg {
-  width: 100%;
-  height: 100%;
-}
+.eyecare-card { text-align: center; max-width: 420px; padding: 26px 20px; }
+.eyecare-art { width: 124px; height: 124px; margin: 0 auto 10px; }
+.eyecare-art svg { width: 100%; height: 100%; }
 
 /* Toast */
 .toast {
@@ -2127,53 +2407,22 @@ body[data-theme="girl"] .bubble-btn {
   transition: opacity 0.25s ease, transform 0.25s ease;
   white-space: nowrap;
 }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ==================== RESPONSIVE: SMALL PHONES (< 420px) ==================== */
+/* ==================== RESPONSIVE: SMALL PHONES (< 440px) ==================== */
 @media (max-width: 440px) {
-  .topbar {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-  .topbar-right {
-    gap: 5px;
-  }
-  .pill-btn {
-    min-height: 38px;
-    padding: 4px 8px;
-    font-size: 12px;
-    gap: 4px;
-  }
-  .hero-pill-icon {
-    width: 24px;
-    height: 24px;
-    flex: 0 0 24px;
-  }
-  .icon-btn {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    font-size: 17px;
-  }
-  .phonics-letter-stage {
-    padding: 10px 14px;
-    gap: 10px;
-  }
-  .az-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 7px;
-  }
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .topbar-right { gap: 5px; }
+  .pill-btn { min-height: 38px; padding: 4px 8px; font-size: 12px; gap: 4px; }
+  .ui-svg-sm { width: 17px; height: 17px; }
+  .hero-pill-icon { width: 24px; height: 24px; flex: 0 0 24px; }
+  .icon-btn { width: 38px; height: 38px; flex: 0 0 38px; }
+  .phonics-letter-stage { padding: 10px 14px; gap: 10px; }
+  .az-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
 }
 
 @media (max-width: 420px) {
-  .hero-picker {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+  .hero-picker { grid-template-columns: 1fr; gap: 14px; }
   .hero-card {
     flex-direction: row;
     flex-wrap: wrap;
@@ -2182,94 +2431,35 @@ body[data-theme="girl"] .bubble-btn {
     gap: 10px;
     align-items: center;
   }
-  .hero-card-ribbon {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    margin: 0;
-  }
-  .hero-avatar-stage {
-    width: 88px;
-    height: 88px;
-    margin: 0;
-  }
-  .hero-card-name {
-    flex: 1 1 150px;
-    margin: 18px 0 4px;
-  }
-  .hero-card-tags {
-    width: 100%;
-    justify-content: flex-start;
-    margin-bottom: 6px;
-  }
-  .hero-cta {
-    max-width: none;
-    padding: 10px;
-  }
-  .quiz-grid.cols-3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .feed-tray {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .feed-tray .word-card {
-    min-height: 112px;
-    padding: 8px 6px;
-  }
-  .feed-tray .word-card-art {
-    width: 58px;
-    height: 58px;
-  }
+  .hero-card-ribbon { position: absolute; top: 10px; right: 12px; margin: 0; }
+  .hero-avatar-halo { margin: 0; padding: 4px; }
+  .hero-avatar-stage { width: 84px; height: 84px; }
+  .hero-card-name { flex: 1 1 140px; margin: 18px 0 4px; }
+  .hero-card-tags { width: 100%; justify-content: flex-start; margin-bottom: 6px; }
+  .hero-cta { max-width: none; padding: 10px; }
+  .quiz-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .feed-tray { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .feed-tray .word-card { min-height: 114px; padding: 8px 6px; }
+  .feed-tray .word-card-art { width: 58px; height: 58px; }
 }
 
-/* ==================== RESPONSIVE: TABLET (iPad Portrait & Landscape >= 720px) ==================== */
+/* ==================== RESPONSIVE: TABLET (>= 720px) ==================== */
 @media (min-width: 720px) {
-  .topbar, .play-topbar {
-    padding: 12px 24px;
-  }
-  .map-scroll-area {
-    padding: 20px 26px 42px;
-  }
-  .level-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .level-card {
-    min-height: 182px;
-    padding: 18px 14px;
-  }
-  .level-icon-wrap {
-    width: 82px;
-    height: 82px;
-  }
-  .discover-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .word-card {
-    min-height: 184px;
-  }
-  .quiz-grid.cols-2 {
-    max-width: 680px;
-  }
-  .quiz-card {
-    min-height: 220px;
-  }
-  .body-stage-box {
-    width: 390px;
-    height: 390px;
-  }
+  .topbar, .play-topbar { padding: 12px 24px; }
+  .map-scroll-area { padding: 20px 26px 46px; }
+  .level-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .level-card { min-height: 188px; padding: 18px 14px; }
+  .level-icon-wrap { width: 84px; height: 84px; }
+  .discover-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .word-card { min-height: 188px; }
+  .quiz-grid.cols-2 { max-width: 680px; }
+  .quiz-card { min-height: 224px; }
+  .body-stage-box { width: 390px; height: 390px; }
 }
 
-/* ==================== RESPONSIVE: LARGE TABLET LANDSCAPE (>= 1024px) ==================== */
 @media (min-width: 1024px) {
-  .level-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .bubble-arena {
-    min-height: 360px;
-  }
+  .level-grid { grid-template-columns: repeat(4, 1fr); }
+  .bubble-arena { min-height: 360px; }
 }
 
 /* ==================== RESPONSIVE: PHONE LANDSCAPE (Short height) ==================== */
@@ -2277,15 +2467,14 @@ body[data-theme="girl"] .bubble-btn {
   .welcome-title { font-size: 24px; margin-bottom: 2px; }
   .welcome-subtitle { margin-bottom: 10px; font-size: 14px; }
   .hero-card { padding: 10px 14px; }
-  .hero-avatar-stage { width: 82px; height: 82px; margin: 2px 0; }
+  .hero-avatar-stage { width: 80px; height: 80px; }
   .hero-card-tags { margin-bottom: 8px; }
   .hero-cta { padding: 8px 12px; font-size: 14px; }
   .welcome-footer-hint { margin-top: 10px; padding: 5px 12px; }
-
   .play-topbar { padding: 6px 14px; }
   .stage-prompt-bar { padding: 6px 12px; margin-bottom: 8px; }
   .prompt-buddy { width: 46px; height: 46px; }
-  .prompt-speak-btn { width: 46px; height: 46px; font-size: 20px; }
+  .prompt-speak-btn { width: 46px; height: 46px; }
   .discover-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .word-card { min-height: 98px; padding: 8px; }
   .word-card-art { width: 52px; height: 52px; margin-bottom: 2px; }
@@ -2298,20 +2487,33 @@ body[data-theme="girl"] .bubble-btn {
   .body-stage-box { width: 220px; height: 220px; }
   .speak-card { padding: 10px 16px; flex-direction: row; justify-content: center; gap: 18px; }
   .speak-card-art { width: 80px; height: 80px; }
-  .mic-btn { width: 72px; height: 72px; font-size: 32px; }
+  .mic-btn { width: 72px; height: 72px; }
 }
 
 </style>
 </head>
 <body data-theme="boy">
-  <!-- Decorative animated background clouds/stars -->
+  <!-- Living Storybook Background: Drifting Clouds, Soft Stars & Rolling Meadow -->
   <div class="bg-decor" aria-hidden="true">
     <div class="bg-blob bg-blob-1"></div>
     <div class="bg-blob bg-blob-2"></div>
     <div class="bg-blob bg-blob-3"></div>
+    <svg class="bg-cloud bg-cloud-1" viewBox="0 0 180 72" fill="none">
+      <path d="M32 62C17 62 8 52 12 40C15 31 24 27 32 28C37 14 54 6 70 11C81 5 98 8 106 18C121 15 137 24 140 37C154 38 164 49 160 59C158 61 152 62 146 62H32Z" fill="#FFFFFF" opacity="0.62"/>
+    </svg>
+    <svg class="bg-cloud bg-cloud-2" viewBox="0 0 160 64" fill="none">
+      <path d="M26 56C14 56 6 47 10 36C13 28 21 24 29 25C34 12 50 5 64 11C75 6 90 9 98 19C112 16 126 24 128 36C140 37 148 46 144 54C142 56 136 56 130 56H26Z" fill="#FFFFFF" opacity="0.5"/>
+    </svg>
+    <div class="bg-twinkle bg-twinkle-1">✦</div>
+    <div class="bg-twinkle bg-twinkle-2">✦</div>
+    <div class="bg-twinkle bg-twinkle-3">✦</div>
+    <svg class="bg-hills" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path class="hill-back" d="M0 90 C300 20 560 130 920 68 C1180 24 1340 60 1440 82 L1440 160 L0 160 Z"/>
+      <path class="hill-front" d="M0 115 C360 62 700 150 1080 96 C1260 72 1370 90 1440 105 L1440 160 L0 160 Z"/>
+    </svg>
   </div>
 
-  <!-- Floating Particle / Confetti Layer -->
+  <!-- Floating Particle / Confetti / Praise Layer -->
   <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
   <!-- Main App Shell -->
@@ -2320,47 +2522,60 @@ body[data-theme="girl"] .bubble-btn {
     <!-- ==================== SCREEN 1: WELCOME / CHARACTER SELECT ==================== -->
     <section id="screen-welcome" class="screen screen-welcome active" aria-label="选择角色">
       <div class="welcome-inner">
-        <div class="welcome-badge">✨ 4岁幼儿英语启蒙闯关 ✨</div>
+        <div class="welcome-crest">
+          <div class="welcome-crest-art" id="welcome-logo-art"></div>
+          <div class="welcome-badge">Kiki &amp; Friends · 18关渐进式英语启蒙</div>
+        </div>
         <h1 class="welcome-title">斑马奇趣英语岛</h1>
-        <p class="welcome-subtitle">选一位小伙伴，一起玩转英语吧！</p>
+        <p class="welcome-subtitle">选一位小伙伴，开启听、点、说趣味闯关之旅！</p>
 
         <div class="hero-picker">
           <!-- Boy Mode Card -->
           <button type="button" class="hero-card hero-card-boy" data-pick-mode="boy" aria-label="男孩探险模式：小宇和小恐龙">
             <div class="hero-card-ribbon">男孩探险模式</div>
-            <div class="hero-avatar-stage" id="welcome-boy-art"></div>
+            <div class="hero-avatar-halo halo-boy">
+              <div class="hero-avatar-stage" id="welcome-boy-art"></div>
+            </div>
             <div class="hero-card-name">小宇 &amp; 恐龙 Rex</div>
             <div class="hero-card-tags">
-              <span>🦖 恐龙太空</span>
-              <span>🚗 酷炫车队</span>
-              <span>🏆 超级奖杯</span>
+              <span>恐龙太空</span>
+              <span>酷炫车队</span>
+              <span>A-Z拼读</span>
             </div>
-            <div class="hero-cta hero-cta-boy">点我出发 ▶</div>
+            <div class="hero-cta hero-cta-boy">
+              <span>点我出发</span>
+              <span class="cta-icon" data-ui-icon="play"></span>
+            </div>
           </button>
 
           <!-- Girl Mode Card -->
           <button type="button" class="hero-card hero-card-girl" data-pick-mode="girl" aria-label="女孩魔法模式：小朵和独角兽">
             <div class="hero-card-ribbon">女孩魔法模式</div>
-            <div class="hero-avatar-stage" id="welcome-girl-art"></div>
+            <div class="hero-avatar-halo halo-girl">
+              <div class="hero-avatar-stage" id="welcome-girl-art"></div>
+            </div>
             <div class="hero-card-name">小朵 &amp; 独角兽 Luna</div>
             <div class="hero-card-tags">
-              <span>🦄 魔法花园</span>
-              <span>🌈 梦幻童话</span>
-              <span>👑 闪亮皇冠</span>
+              <span>魔法花园</span>
+              <span>梦幻童话</span>
+              <span>A-Z拼读</span>
             </div>
-            <div class="hero-cta hero-cta-girl">点我出发 ▶</div>
+            <div class="hero-cta hero-cta-girl">
+              <span>点我出发</span>
+              <span class="cta-icon" data-ui-icon="play"></span>
+            </div>
           </button>
         </div>
 
         <div class="welcome-footer-hint">
-          🔊 请打开手机声音，跟着外教发音一起点一点、说一说
+          <span class="hint-speaker-icon" data-ui-icon="speaker"></span>
+          <span>打开手机声音，跟着纯正英语点一点、玩一玩、说一说</span>
         </div>
       </div>
     </section>
 
     <!-- ==================== SCREEN 2: ADVENTURE MAP ==================== -->
     <section id="screen-map" class="screen screen-map" aria-label="关卡地图">
-      <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" id="btn-switch-hero" class="pill-btn hero-pill" aria-label="切换男孩女孩角色">
@@ -2371,34 +2586,35 @@ body[data-theme="girl"] .bubble-btn {
         </div>
         <div class="topbar-right">
           <button type="button" id="btn-open-alphabet" class="pill-btn alphabet-pill" aria-label="打开A到Z自然拼读字母墙">
-            <span>🔤</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="abc"></span>
             <span>A-Z</span>
           </button>
           <button type="button" id="btn-open-stickers" class="pill-btn sticker-pill" aria-label="我的贴纸簿">
-            <span class="pill-emoji">🌟</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="star"></span>
             <span id="topbar-star-count">0</span>
             <span class="pill-divider">|</span>
-            <span class="pill-emoji">🏅</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="medal"></span>
             <span id="topbar-sticker-count">0/18</span>
           </button>
           <button type="button" id="btn-parent-gate" class="icon-btn parent-btn" aria-label="长按进入家长中心" title="长按进入家长中心">
             <span class="parent-ring" id="parent-hold-ring"></span>
-            <span>⚙️</span>
+            <span class="ui-svg-icon ui-svg-md" data-ui-icon="gear"></span>
           </button>
         </div>
       </header>
 
-      <!-- Map Hero Greeting Banner -->
       <div class="map-scroll-area" id="map-scroll-area">
         <div class="map-container">
           <div class="map-banner" id="map-banner">
-            <div class="map-buddy-wrap" id="map-buddy-art"></div>
+            <button type="button" class="map-buddy-wrap" id="map-buddy-art" aria-label="戳一戳小伙伴"></button>
             <div class="map-banner-copy">
-              <div class="map-world-tag" id="map-world-tag">恐龙探险岛</div>
+              <div class="map-world-tag" id="map-world-tag">恐龙探险英语岛</div>
               <h2 class="map-greeting" id="map-greeting">Hi! Let's play English!</h2>
-              <p class="map-sub" id="map-sub">已完成 0/10 关 · 点亮更多贴纸吧</p>
+              <p class="map-sub" id="map-sub">已完成 0/18 关 · 收集更多贴纸吧</p>
             </div>
-            <button type="button" id="btn-map-greet-speak" class="speak-circle-btn" aria-label="听小伙伴打招呼">🔊</button>
+            <button type="button" id="btn-map-greet-speak" class="speak-circle-btn" aria-label="听小伙伴打招呼">
+              <span class="ui-svg-icon ui-svg-lg" data-ui-icon="speaker"></span>
+            </button>
           </div>
 
           <!-- World Chapters & Progressive Levels -->
@@ -2410,7 +2626,9 @@ body[data-theme="girl"] .bubble-btn {
     <!-- ==================== SCREEN 3: GAMEPLAY STAGE ==================== -->
     <section id="screen-play" class="screen screen-play" aria-label="闯关学习">
       <header class="play-topbar">
-        <button type="button" id="btn-play-back" class="icon-btn back-btn" aria-label="返回地图">⬅</button>
+        <button type="button" id="btn-play-back" class="icon-btn back-btn" aria-label="返回地图">
+          <span class="ui-svg-icon ui-svg-md" data-ui-icon="back"></span>
+        </button>
         <div class="play-progress-wrap">
           <div class="play-phase-badge" id="play-phase-badge">1. 听音认词</div>
           <div class="play-progress-bar">
@@ -2418,9 +2636,9 @@ body[data-theme="girl"] .bubble-btn {
           </div>
         </div>
         <div class="play-stars-hud" id="play-stars-hud" aria-label="本关星星进度">
-          <span class="hud-star">⭐</span>
-          <span class="hud-star">⭐</span>
-          <span class="hud-star">⭐</span>
+          <span class="hud-star"></span>
+          <span class="hud-star"></span>
+          <span class="hud-star"></span>
         </div>
       </header>
 
@@ -2434,21 +2652,22 @@ body[data-theme="girl"] .bubble-btn {
   <!-- ==================== MODAL: LEVEL CELEBRATION ==================== -->
   <div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card victory-card">
-      <div class="victory-rays"></div>
-      <div class="victory-stars" id="victory-stars">
-        <span class="v-star">⭐</span>
-        <span class="v-star">⭐</span>
-        <span class="v-star">⭐</span>
-      </div>
-      <h2 class="victory-title" id="victory-title">Awesome! 太棒啦!</h2>
-      <p class="victory-sub" id="victory-sub">解锁全新贴纸奖励！</p>
-      <div class="victory-sticker-box">
-        <div class="victory-sticker-art" id="victory-sticker-art"></div>
-        <div class="victory-sticker-name" id="victory-sticker-name">超级小恐龙</div>
-      </div>
-      <div class="victory-actions">
-        <button type="button" id="btn-victory-map" class="big-btn big-btn-secondary">🗺️ 回地图</button>
-        <button type="button" id="btn-victory-next" class="big-btn big-btn-primary">下一关 ▶</button>
+      <div class="victory-rays" aria-hidden="true"></div>
+      <div class="victory-content">
+        <div class="victory-stars" id="victory-stars"></div>
+        <h2 class="victory-title" id="victory-title">Awesome! 太棒啦!</h2>
+        <p class="victory-sub" id="victory-sub">解锁全新贴纸奖励！</p>
+        <div class="victory-sticker-box">
+          <div class="victory-buddy-cheer" id="victory-buddy-art"></div>
+          <div class="victory-sticker-main">
+            <div class="victory-sticker-art" id="victory-sticker-art"></div>
+            <div class="victory-sticker-name" id="victory-sticker-name">超级小恐龙</div>
+          </div>
+        </div>
+        <div class="victory-actions">
+          <button type="button" id="btn-victory-map" class="big-btn big-btn-secondary">回地图</button>
+          <button type="button" id="btn-victory-next" class="big-btn big-btn-primary">下一关 ▶</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2457,7 +2676,7 @@ body[data-theme="girl"] .bubble-btn {
   <div id="modal-alphabet" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card alphabet-card">
       <div class="modal-header">
-        <h2>🔤 A–Z 自然拼读点读墙</h2>
+        <h2>A–Z 自然拼读点读墙</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-alphabet" aria-label="关闭">✕</button>
       </div>
       <div class="az-preview-banner" id="az-preview-banner">
@@ -2466,7 +2685,9 @@ body[data-theme="girl"] .bubble-btn {
           <div class="az-preview-en" id="az-preview-en">A is for Apple!</div>
           <div class="az-preview-zh" id="az-preview-zh">点下方任意字母听发音和单词</div>
         </div>
-        <button type="button" class="speak-circle-btn" id="btn-az-replay" aria-label="重读当前字母">🔊</button>
+        <button type="button" class="speak-circle-btn" id="btn-az-replay" aria-label="重读当前字母">
+          <span class="ui-svg-icon ui-svg-lg" data-ui-icon="speaker"></span>
+        </button>
       </div>
       <div id="az-grid" class="az-grid"></div>
     </div>
@@ -2476,7 +2697,7 @@ body[data-theme="girl"] .bubble-btn {
   <div id="modal-stickers" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card album-card">
       <div class="modal-header">
-        <h2 id="album-title">🏅 我的贴纸簿</h2>
+        <h2 id="album-title">我的贴纸簿</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-stickers" aria-label="关闭">✕</button>
       </div>
       <p class="album-desc" id="album-desc">每完成一关就能收集一枚闪亮贴纸，点贴纸还能听英语哦！</p>
@@ -2488,13 +2709,13 @@ body[data-theme="girl"] .bubble-btn {
   <div id="modal-parent" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card parent-card">
       <div class="modal-header">
-        <h2>👨‍👩‍👧 家长中心 &amp; 启蒙设置</h2>
+        <h2>家长中心 &amp; 启蒙设置</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-parent" aria-label="关闭">✕</button>
       </div>
       <div class="parent-body">
         <div class="parent-stats-row">
           <div class="stat-box">
-            <div class="stat-num" id="stat-levels">0/10</div>
+            <div class="stat-num" id="stat-levels">0/18</div>
             <div class="stat-label">已通关数</div>
           </div>
           <div class="stat-box">
@@ -2511,7 +2732,7 @@ body[data-theme="girl"] .bubble-btn {
           <div class="setting-row">
             <div>
               <div class="setting-title">语音朗读引擎</div>
-              <div class="setting-note">微信端推荐“智能自动”（离线优先，微信无语音自动切换自然词典发音）</div>
+              <div class="setting-note">推荐“智能自动”（单轨防重音，安卓微信自动切换自然词典发音）</div>
             </div>
             <select id="set-voice-engine" class="setting-select">
               <option value="auto">智能自动</option>
@@ -2568,12 +2789,12 @@ body[data-theme="girl"] .bubble-btn {
         </div>
 
         <div class="parent-words-section">
-          <div class="setting-title">📚 本模式核心启蒙词表（点单词可试听）</div>
+          <div class="setting-title">本模式核心启蒙词表（点单词可试听）</div>
           <div id="parent-word-chips" class="parent-word-chips"></div>
         </div>
 
         <div class="parent-footer-actions">
-          <button type="button" id="btn-test-voice" class="small-btn">🔊 测试英文发音</button>
+          <button type="button" id="btn-test-voice" class="small-btn">测试英文发音</button>
           <button type="button" id="btn-reset-progress" class="small-btn small-btn-danger">重置当前角色进度</button>
         </div>
       </div>
@@ -2584,7 +2805,7 @@ body[data-theme="girl"] .bubble-btn {
   <div id="modal-eyecare" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card eyecare-card">
       <div class="eyecare-art" id="eyecare-buddy-art"></div>
-      <h2>🌙 护眼休息时间到啦！</h2>
+      <h2>护眼休息时间到啦！</h2>
       <p>宝宝已经玩得很棒啦！看看远处的绿树，休息一下小眼睛吧～</p>
       <button type="button" id="btn-eyecare-continue" class="big-btn big-btn-primary">家长点击：继续玩 10 分钟</button>
     </div>
@@ -2593,7 +2814,6 @@ body[data-theme="girl"] .bubble-btn {
   <!-- Toast helper -->
   <div id="toast" class="toast" aria-live="polite"></div>
 
-  <!-- Classic script loading works on both HTTP/WeChat AND direct file:// without CORS errors -->
 <script>
 /* ==========================================================================
    原创卡通绘本风 SVG 插画库（零外部图片依赖，微信/平板高清矢量渲染）
@@ -2624,32 +2844,37 @@ body[data-theme="girl"] .bubble-btn {
   function numberCard(num, bg, border) {
     var dots = '';
     var positions = {
-      1: [[60, 96]],
-      2: [[44, 96], [76, 96]],
-      3: [[32, 96], [60, 96], [88, 96]],
-      4: [[24, 96], [48, 96], [72, 96], [96, 96]],
-      5: [[18, 96], [39, 96], [60, 96], [81, 96], [102, 96]]
+      1: [[60, 95]],
+      2: [[44, 95], [76, 95]],
+      3: [[32, 95], [60, 95], [88, 95]],
+      4: [[24, 95], [48, 95], [72, 95], [96, 95]],
+      5: [[19, 95], [39.5, 95], [60, 95], [80.5, 95], [101, 95]]
     };
     var pts = positions[num] || [];
     for (var i = 0; i < pts.length; i++) {
       var x = pts[i][0], y = pts[i][1];
-      dots += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>' +
-              '<circle cx="' + (x - 2) + '" cy="' + (y - 2) + '" r="2.2" fill="#FFF"/>';
+      dots += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#FDE047" stroke="#D97706" stroke-width="2.5"/>' +
+              '<circle cx="' + (x - 2.2) + '" cy="' + (y - 2.2) + '" r="2.4" fill="#FFFFFF"/>';
     }
     return wrap(
-      '<rect x="10" y="8" width="100" height="104" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="5"/>' +
-      '<text x="60" y="70" text-anchor="middle" font-size="60" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="3" paint-order="stroke" font-family="Nunito, PingFang SC, sans-serif">' + num + '</text>' +
+      '<rect x="10" y="12" width="100" height="100" rx="26" fill="' + border + '"/>' +
+      '<rect x="10" y="6" width="100" height="100" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="4.5"/>' +
+      '<rect x="18" y="13" width="84" height="24" rx="12" fill="#FFFFFF" opacity="0.24"/>' +
+      '<text x="60" y="68" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="4" paint-order="stroke" font-family="Nunito, PingFang SC, Arial Rounded MT Bold, sans-serif">' + num + '</text>' +
       dots
     );
   }
 
-  function phonicsBadge(letter, subEmoji, bg, border) {
+  function phonicsBadge(letter, _unused, bg, border) {
     return wrap(
-      '<rect x="8" y="8" width="104" height="104" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="5"/>' +
-      '<circle cx="90" cy="30" r="16" fill="#FFFFFF" opacity="0.32"/>' +
-      '<text x="48" y="72" text-anchor="middle" font-size="60" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="3.5" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, sans-serif">' + letter + '</text>' +
-      '<text x="86" y="72" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFBEB">' + letter.toLowerCase() + '</text>' +
-      '<text x="60" y="102" text-anchor="middle" font-size="22">' + subEmoji + '</text>'
+      '<rect x="8" y="12" width="104" height="102" rx="28" fill="' + border + '"/>' +
+      '<rect x="8" y="6" width="104" height="100" rx="28" fill="' + bg + '" stroke="' + border + '" stroke-width="4.5"/>' +
+      '<rect x="16" y="13" width="88" height="24" rx="12" fill="#FFFFFF" opacity="0.24"/>' +
+      '<circle cx="92" cy="26" r="5" fill="#FFFFFF" opacity="0.5"/>' +
+      '<circle cx="80" cy="22" r="2.8" fill="#FFFFFF" opacity="0.55"/>' +
+      '<text x="45" y="77" text-anchor="middle" font-size="58" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="4" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, PingFang SC, sans-serif">' + letter + '</text>' +
+      '<text x="86" y="77" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFBEB" stroke="' + border + '" stroke-width="2.5" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, PingFang SC, sans-serif">' + letter.toLowerCase() + '</text>' +
+      '<rect x="30" y="88" width="60" height="7" rx="3.5" fill="#FFFFFF" opacity="0.32"/>'
     );
   }
 
@@ -3548,12 +3773,32 @@ body[data-theme="girl"] .bubble-btn {
     )
   };
 
+  /* ==================== CRISP UNIFIED VECTOR UI ICONS ==================== */
+  var ICONS = {
+    'speaker': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5C5 11.4 5.9 10.5 7 10.5H10.6L16.3 5.8C17.4 4.9 19 5.7 19 7.1V24.9C19 26.3 17.4 27.1 16.3 26.2L10.6 21.5H7C5.9 21.5 5 20.6 5 19.5V12.5Z" fill="currentColor"/><path d="M22.5 11.5C24.2 13.2 24.2 18.8 22.5 20.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M25.8 8.2C29.1 11.5 29.1 20.5 25.8 23.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+    'back': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.5 7.5L10 16L18.5 24.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16H24" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>',
+    'star': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3L19.9 10.9L28.6 12.2L22.3 18.3L23.8 27L16 22.9L8.2 27L9.7 18.3L3.4 12.2L12.1 10.9L16 3Z" fill="#FACC15" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/><path d="M16 6.2L18.2 10.6L14 12.8L16 6.2Z" fill="#FEF08A"/></svg>',
+    'star-dim': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3L19.9 10.9L28.6 12.2L22.3 18.3L23.8 27L16 22.9L8.2 27L9.7 18.3L3.4 12.2L12.1 10.9L16 3Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/></svg>',
+    'mic': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="4" width="10" height="16" rx="5" fill="currentColor"/><path d="M7.5 15.5C7.5 20.2 11.3 24 16 24C20.7 24 24.5 20.2 24.5 15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 24V28.5M11.5 28.5H20.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    'gear': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="2.8"/><path d="M16 4.5V7.5M16 24.5V27.5M4.5 16H7.5M24.5 16H27.5M7.9 7.9L10 10M22 22L24.1 24.1M24.1 7.9L22 10M10 22L7.9 24.1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="2.5"/></svg>',
+    'lock': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 14V10.5C10.5 7.5 13 5 16 5C19 5 21.5 7.5 21.5 10.5V14" stroke="#64748B" stroke-width="3" stroke-linecap="round"/><rect x="7" y="13.5" width="18" height="13.5" rx="4.5" fill="#94A3B8" stroke="#64748B" stroke-width="2.2"/><circle cx="16" cy="20" r="2.2" fill="#FFFFFF"/></svg>',
+    'medal': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4L14 14H18L22 4H10Z" fill="#EF4444"/><circle cx="16" cy="20" r="8.5" fill="#FACC15" stroke="#D97706" stroke-width="2"/><path d="M16 14.5L17.6 17.8L21.2 18.3L18.6 20.8L19.2 24.4L16 22.7L12.8 24.4L13.4 20.8L10.8 18.3L14.4 17.8L16 14.5Z" fill="#FFFBEB"/></svg>',
+    'abc': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="26" height="24" rx="7" fill="#8B5CF6"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF" font-family="Nunito, Arial Rounded MT Bold, sans-serif">Az</text></svg>',
+    'play': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 7.5C10 6.1 11.5 5.2 12.7 5.9L25.2 13.4C26.4 14.1 26.4 15.9 25.2 16.6L12.7 24.1C11.5 24.8 10 23.9 10 22.5V7.5Z" fill="currentColor"/></svg>',
+    'check': '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
   function getArt(key) {
     return ART[key] || ART['star'];
   }
 
+  function getIcon(name) {
+    return ICONS[name] || '';
+  }
+
   global.ZebraArt = {
     get: getArt,
+    icon: getIcon,
     has: function (key) { return Boolean(ART[key]); }
   };
 })(window);
@@ -4650,7 +4895,7 @@ body[data-theme="girl"] .bubble-btn {
     return ZebraData.getLevelsForMode(state.mode || 'boy');
   }
 
-  /* ==================== PARTICLE & CONFETTI FX ==================== */
+  /* ==================== PARTICLE, PRAISE, POP-RING & FLY-TREAT FX ==================== */
   function burstFX(x, y, count) {
     var layer = $('fx-layer');
     if (!layer) return;
@@ -4661,32 +4906,103 @@ body[data-theme="girl"] .bubble-btn {
 
     for (var i = 0; i < n; i++) {
       var p = document.createElement('div');
-      p.className = 'fx-particle';
-      var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
-      var dist = 55 + Math.random() * 95;
+      var isRibbon = i % 3 === 0;
+      p.className = 'fx-particle' + (isRibbon ? ' shape-ribbon' : '');
+      var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+      var dist = 58 + Math.random() * 102;
       p.style.left = x + 'px';
       p.style.top = y + 'px';
       p.style.background = colors[i % colors.length];
-      p.style.width = (10 + Math.random() * 8) + 'px';
-      p.style.height = p.style.width;
+      if (isRibbon) {
+        p.style.width = '14px';
+        p.style.height = '7px';
+      } else {
+        var sz = (9 + Math.random() * 8) + 'px';
+        p.style.width = sz;
+        p.style.height = sz;
+        p.style.borderRadius = '50%';
+      }
       p.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
-      p.style.setProperty('--ty', Math.round(Math.sin(angle) * dist - 20) + 'px');
-      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 360) + 'deg');
+      p.style.setProperty('--ty', Math.round(Math.sin(angle) * dist - 22) + 'px');
+      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 420) + 'deg');
       layer.appendChild(p);
       setTimeout(function (node) {
         if (node.parentNode) node.parentNode.removeChild(node);
-      }, 900, p);
+      }, 920, p);
     }
 
     var s = document.createElement('div');
     s.className = 'fx-star';
-    s.textContent = state.mode === 'girl' ? '✨' : '⭐';
+    s.innerHTML = ZebraArt.icon('star');
     s.style.left = x + 'px';
     s.style.top = y + 'px';
     layer.appendChild(s);
     setTimeout(function () {
       if (s.parentNode) s.parentNode.removeChild(s);
-    }, 950);
+    }, 960);
+  }
+
+  function showFloatingPraise(el, text) {
+    var layer = $('fx-layer');
+    if (!layer || !el) return;
+    var r = el.getBoundingClientRect();
+    var p = document.createElement('div');
+    p.className = 'fx-praise';
+    p.textContent = text || 'Awesome!';
+    p.style.left = Math.max(70, Math.min(window.innerWidth - 70, r.left + r.width / 2)) + 'px';
+    p.style.top = Math.max(70, r.top + 10) + 'px';
+    layer.appendChild(p);
+    setTimeout(function () {
+      if (p.parentNode) p.parentNode.removeChild(p);
+    }, 980);
+  }
+
+  function spawnPopRing(el) {
+    var layer = $('fx-layer');
+    if (!layer || !el) return;
+    var r = el.getBoundingClientRect();
+    var ring = document.createElement('div');
+    ring.className = 'fx-pop-ring';
+    ring.style.left = (r.left + r.width / 2) + 'px';
+    ring.style.top = (r.top + r.height / 2) + 'px';
+    layer.appendChild(ring);
+    setTimeout(function () {
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 480);
+  }
+
+  function flyTreatToBuddy(fromEl, toEl, artKey) {
+    var layer = $('fx-layer');
+    if (!layer || !fromEl || !toEl) return;
+    var r1 = fromEl.getBoundingClientRect();
+    var r2 = toEl.getBoundingClientRect();
+    var node = document.createElement('div');
+    node.className = 'fx-fly-treat';
+    node.innerHTML = ZebraArt.get(artKey);
+    var sx = r1.left + r1.width / 2;
+    var sy = r1.top + r1.height / 2;
+    var dx = (r2.left + r2.width / 2) - sx;
+    var dy = (r2.top + r2.height / 2) - sy;
+    node.style.left = sx + 'px';
+    node.style.top = sy + 'px';
+    layer.appendChild(node);
+    requestAnimationFrame(function () {
+      node.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) scale(0.55) rotate(14deg)';
+      node.style.opacity = '0.2';
+    });
+    setTimeout(function () {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    }, 450);
+  }
+
+  function hydrateStaticIcons() {
+    var logo = $('welcome-logo-art');
+    if (logo) logo.innerHTML = ZebraArt.get('zebra');
+    var nodes = document.querySelectorAll('[data-ui-icon]');
+    for (var i = 0; i < nodes.length; i++) {
+      var name = nodes[i].getAttribute('data-ui-icon');
+      nodes[i].innerHTML = ZebraArt.icon(name);
+    }
   }
 
   function burstFromEl(el, count) {
@@ -4798,11 +5114,18 @@ body[data-theme="girl"] .bubble-btn {
 
     for (var w = 0; w < theme.worlds.length; w++) {
       var world = theme.worlds[w];
-      html += '<section class="world-section">';
+      var worldDone = 0;
+      for (var wd = 0; wd < world.levels.length; wd++) {
+        if ((profile.stars[world.levels[wd]] || 0) > 0) worldDone++;
+      }
+      html += '<section class="world-section world-accent-' + (w + 1) + '">';
       html += '<div class="world-header">';
+      html += '<div class="world-title-group">';
       html += '<h3 class="world-title">' + world.title + '</h3>';
+      html += '<span class="world-progress-pill">' + worldDone + '/' + world.levels.length + '</span>';
+      html += '</div>';
       if (world.isPhonicsWorld) {
-        html += '<button type="button" class="world-action-btn" data-open-az="1">🔤 A-Z 点读墙 🔊</button>';
+        html += '<button type="button" class="world-action-btn" data-open-az="1"><span class="ui-svg-icon ui-svg-xs">' + ZebraArt.icon('abc') + '</span><span>A-Z 点读墙</span></button>';
       } else {
         html += '<span class="world-badge">' + world.badge + '</span>';
       }
@@ -4824,19 +5147,22 @@ body[data-theme="girl"] .bubble-btn {
 
         html += '<button type="button" class="' + cls + '" data-level-id="' + lid + '" ' + (isUnlocked ? '' : 'aria-disabled="true"') + '>';
         html += '<span class="level-num-pill">第 ' + lid + ' 关</span>';
-        if (lv.exclusiveTag) {
+        if (!isUnlocked) {
+          html += '<span class="level-lock-pill" aria-hidden="true">' + ZebraArt.icon('lock') + '</span>';
+        } else if (lv.exclusiveTag) {
           html += '<span class="level-theme-tag">' + lv.exclusiveTag + '</span>';
         }
         html += '<div class="level-icon-wrap">' + ZebraArt.get(lv.icon) + '</div>';
         html += '<div class="level-title-zh">' + lv.titleZh + '</div>';
         html += '<div class="level-title-en">' + lv.titleEn + '</div>';
-        html += '<div class="level-stars-row">';
-        for (var st = 1; st <= 3; st++) {
-          html += '<span class="' + (st <= stars ? '' : 'dim') + '">⭐</span>';
-        }
-        html += '</div>';
-        if (!isUnlocked) {
-          html += '<div class="level-lock-badge" aria-hidden="true">🔒</div>';
+        if (isCurrent) {
+          html += '<div class="level-play-tag">去玩吧 ▶</div>';
+        } else {
+          html += '<div class="level-stars-row">';
+          for (var st = 1; st <= 3; st++) {
+            html += '<span class="lv-star">' + ZebraArt.icon(st <= stars ? 'star' : 'star-dim') + '</span>';
+          }
+          html += '</div>';
         }
         html += '</button>';
       }
@@ -4896,35 +5222,46 @@ body[data-theme="girl"] .bubble-btn {
     $('play-progress-fill').style.width = Math.max(6, Math.min(100, progressPct)) + '%';
     var stars = $('play-stars-hud').querySelectorAll('.hud-star');
     for (var i = 0; i < stars.length; i++) {
-      stars[i].classList.toggle('lit', i < litStars);
+      var isLit = i < litStars;
+      stars[i].classList.toggle('lit', isLit);
+      stars[i].innerHTML = ZebraArt.icon(isLit ? 'star' : 'star-dim');
     }
   }
 
-  function buildPromptBar(enTitle, zhSub, speakEn, speakZh) {
+  function buildPromptBar(enTitle, zhSub) {
     var theme = getTheme();
     return (
       '<div class="stage-prompt-bar">' +
-      '  <div class="prompt-buddy" id="prompt-buddy">' + ZebraArt.get(theme.buddyArt) + '</div>' +
+      '  <button type="button" class="prompt-buddy" id="prompt-buddy" aria-label="点小伙伴重听语音">' + ZebraArt.get(theme.buddyArt) + '</button>' +
       '  <div class="prompt-copy">' +
       '    <div class="prompt-en">' + enTitle + '</div>' +
       '    <div class="prompt-zh">' + zhSub + '</div>' +
       '  </div>' +
-      '  <button type="button" class="prompt-speak-btn" id="btn-prompt-speak" aria-label="再听一遍">🔊</button>' +
+      '  <button type="button" class="prompt-speak-btn" id="btn-prompt-speak" aria-label="再听一遍"><span class="ui-svg-icon ui-svg-lg">' + ZebraArt.icon('speaker') + '</span></button>' +
       '</div>'
     );
   }
 
   function wirePromptSpeak(speakEn, speakZh) {
-    var btn = $('btn-prompt-speak');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    function triggerSpeak() {
       ZebraAudio.unlock();
-      btn.classList.add('speaking');
+      var btn = $('btn-prompt-speak');
+      if (btn) btn.classList.add('speaking');
+      buddyReact('cheer');
       ZebraAudio.speak(speakEn, speakZh, {
-        onEnd: function () { btn.classList.remove('speaking'); }
+        onEnd: function () { if (btn) btn.classList.remove('speaking'); }
       });
-      setTimeout(function () { btn.classList.remove('speaking'); }, 1500);
-    });
+      setTimeout(function () { if (btn) btn.classList.remove('speaking'); }, 1500);
+    }
+    var btn = $('btn-prompt-speak');
+    if (btn) btn.addEventListener('click', triggerSpeak);
+    var buddy = $('prompt-buddy');
+    if (buddy) {
+      buddy.addEventListener('click', function () {
+        burstFromEl(buddy, 8);
+        triggerSpeak();
+      });
+    }
   }
 
   function buddyReact(type) {
@@ -4963,7 +5300,7 @@ body[data-theme="girl"] .bubble-btn {
       var w = lv.words[i];
       var isHeard = Boolean(phaseState.heardMap[w.id]);
       html += '<button type="button" class="word-card' + (isHeard ? ' heard' : '') + '" data-word-idx="' + i + '">';
-      html += '<span class="word-card-check">✓</span>';
+      html += '<span class="word-card-check">' + ZebraArt.icon('check') + '</span>';
       html += '<div class="word-card-art">' + ZebraArt.get(w.art) + '</div>';
       html += '<div class="word-card-label">' + w.en + '</div>';
       html += '<div class="word-card-sub">' + w.zh + '</div>';
@@ -5067,7 +5404,7 @@ body[data-theme="girl"] .bubble-btn {
     var main = $('play-main');
     var colsClass = choiceCount === 3 ? 'cols-3' : 'cols-2';
 
-    var html = buildPromptBar('🔊 ' + target.en + '?', askZh, askEn, target.zh);
+    var html = buildPromptBar('Find ' + target.en + '!', askZh, askEn, target.zh);
     html += '<div class="quiz-grid ' + colsClass + '">';
     for (var i = 0; i < options.length; i++) {
       var opt = options[i];
@@ -5102,6 +5439,7 @@ body[data-theme="girl"] .bubble-btn {
 
           var praises = ['Awesome!', 'Great job!', 'Super!', 'Yes!'];
           var p = praises[phaseState.findIndex % praises.length];
+          showFloatingPraise(this, p);
           ZebraAudio.speak(p + ' ' + target.speak + '!');
 
           setTimeout(function () {
@@ -5176,7 +5514,7 @@ body[data-theme="girl"] .bubble-btn {
     updatePlayHUD(1, 62, '3. ' + lv.miniTitle + ' (1/' + items.length + ')');
 
     var html = buildPromptBar(
-      '🫧 Pop ' + first.en + '!',
+      'Pop ' + first.en + '!',
       lv.miniTitle + ' · 戳破对应的泡泡',
       'Pop ' + first.speak + '!',
       first.zh
@@ -5198,16 +5536,26 @@ body[data-theme="girl"] .bubble-btn {
       var target = phaseState.bubbleOrder[phaseState.bubbleIdx];
       if (!target) return;
       var enEl = main.querySelector('.prompt-en');
-      if (enEl) enEl.textContent = '🫧 Pop ' + target.en + '!';
+      if (enEl) enEl.textContent = 'Pop ' + target.en + '!';
       updatePlayHUD(1, 62 + Math.round((phaseState.bubbleIdx / items.length) * 24), '3. ' + lv.miniTitle + ' (' + (phaseState.bubbleIdx + 1) + '/' + items.length + ')');
 
-      /* Re-wire speak button cleanly */
+      /* Re-wire speak & buddy buttons cleanly */
       var btn = $('btn-prompt-speak');
       if (btn) {
         var clone = btn.cloneNode(true);
         btn.parentNode.replaceChild(clone, btn);
         clone.addEventListener('click', function () {
           ZebraAudio.unlock();
+          ZebraAudio.speak('Pop ' + target.speak + '!', target.zh);
+        });
+      }
+      var buddy = $('prompt-buddy');
+      if (buddy) {
+        var bClone = buddy.cloneNode(true);
+        buddy.parentNode.replaceChild(bClone, buddy);
+        bClone.addEventListener('click', function () {
+          ZebraAudio.unlock();
+          burstFromEl(bClone, 8);
           ZebraAudio.speak('Pop ' + target.speak + '!', target.zh);
         });
       }
@@ -5238,7 +5586,9 @@ body[data-theme="girl"] .bubble-btn {
           ZebraAudio.sfx.pop();
           this.classList.remove('hint-glow');
           this.classList.add('popped');
+          spawnPopRing(this);
           burstFromEl(this, 22);
+          showFloatingPraise(this, 'Pop! ' + target.en);
           buddyReact('cheer');
           ZebraAudio.speak('Pop! ' + target.speak + '!');
 
@@ -5289,7 +5639,7 @@ body[data-theme="girl"] .bubble-btn {
     var main = $('play-main');
     var askEn = 'Count ' + wordMap[targetN] + '!';
     var html = buildPromptBar(
-      '🔢 Count ' + targetN + ' (' + wordMap[targetN] + ')!',
+      'Count ' + targetN + ' (' + wordMap[targetN] + ')!',
       '请点一点，数出 ' + targetN + ' 个' + theme.countTokenName + '吧！',
       askEn,
       '数出 ' + targetN + ' 个'
@@ -5375,8 +5725,8 @@ body[data-theme="girl"] .bubble-btn {
 
     var main = $('play-main');
     var promptHeadline = isFruit
-      ? ('🍽️ 喂小伙伴吃 ' + target.en)
-      : (isFamily ? ('👋 和家人打招呼：' + target.en) : ('🐾 邀请 ' + target.en + ' 来玩'));
+      ? ('Feed ' + target.en + '!')
+      : (isFamily ? ('Say Hi to ' + target.en + '!') : ('Hello, ' + target.en + '!'));
     var html = buildPromptBar(
       promptHeadline,
       '听一听，点下面的卡片送给' + theme.buddyName,
@@ -5416,9 +5766,13 @@ body[data-theme="girl"] .bubble-btn {
           phaseState.locked = true;
           this.classList.add('heard', 'pop-anim');
           var buddyEl = $('feed-buddy-svg');
-          if (buddyEl) buddyEl.classList.add('munching');
-          ZebraAudio.sfx.munch();
-          burstFromEl(buddyEl || this, 22);
+          flyTreatToBuddy(this, buddyEl, target.art);
+          setTimeout(function () {
+            if (buddyEl) buddyEl.classList.add('munching');
+            ZebraAudio.sfx.munch();
+            burstFromEl(buddyEl, 22);
+            showFloatingPraise(buddyEl, isFruit ? 'Yummy!' : 'Awesome!');
+          }, 260);
           ZebraAudio.speak(isFruit ? ('Yummy! ' + target.speak + '!') : ('Yay! Hello ' + target.speak + '!'));
 
           setTimeout(function () {
@@ -5466,7 +5820,7 @@ body[data-theme="girl"] .bubble-btn {
     var main = $('play-main');
 
     var html = buildPromptBar(
-      '👋 Touch your ' + target.en + '!',
+      'Touch your ' + target.en + '!',
       '在小朋友身上点一点：' + target.zh,
       askEn,
       '摸一摸' + target.zh
@@ -5512,6 +5866,7 @@ body[data-theme="girl"] .bubble-btn {
           this.classList.add('correct-flash');
           ZebraAudio.sfx.correct();
           burstFromEl(this, 20);
+          showFloatingPraise(this, 'Great! ' + target.en);
           buddyReact('cheer');
           ZebraAudio.speak('Great! ' + target.speak + '!');
 
@@ -5571,7 +5926,7 @@ body[data-theme="girl"] .bubble-btn {
 
     var main = $('play-main');
     var html = buildPromptBar(
-      '💬 ' + item.fullEn,
+      item.fullEn,
       '听完整的句子，把缺少的图片放进魔法框里！',
       item.fullEn,
       item.zh
@@ -5619,6 +5974,7 @@ body[data-theme="girl"] .bubble-btn {
           this.classList.add('heard', 'pop-anim');
           ZebraAudio.sfx.correct();
           burstFromEl(slot || this, 22);
+          showFloatingPraise(slot || this, 'Super!');
           buddyReact('cheer');
           ZebraAudio.speak('Awesome! ' + item.fullEn);
 
@@ -5671,7 +6027,7 @@ body[data-theme="girl"] .bubble-btn {
     var main = $('play-main');
 
     var html = buildPromptBar(
-      '🔤 ' + target.letter + ' is for ' + target.word + '!',
+      target.letter + ' is for ' + target.word + '!',
       '听字母发音，帮字母 ' + target.letter + ' 找到它的好朋友图片吧！',
       askEn,
       target.zh
@@ -5714,6 +6070,7 @@ body[data-theme="girl"] .bubble-btn {
           this.classList.add('heard', 'pop-anim');
           ZebraAudio.sfx.correct();
           burstFromEl(this, 22);
+          showFloatingPraise(this, target.letter + ' · ' + target.word + '!');
           buddyReact('cheer');
           recordLearnedWord(target.en);
           ZebraAudio.speak('Awesome! ' + askEn);
@@ -5754,7 +6111,7 @@ body[data-theme="girl"] .bubble-btn {
 
     var main = $('play-main');
     var html = buildPromptBar(
-      '🎤 Say it loud!',
+      'Say it loud!',
       '点击下方大话筒，跟着大声读出来就能领星星贴纸！',
       lv.speakPhrase,
       lv.speakZh
@@ -5770,7 +6127,7 @@ body[data-theme="girl"] .bubble-btn {
     html += '</div>';
 
     html += '<div class="voice-waves" id="voice-waves"><span></span><span></span><span></span><span></span><span></span></div>';
-    html += '<button type="button" class="mic-btn" id="btn-mic-speak" aria-label="点我大声跟读">🎤</button>';
+    html += '<div class="mic-stage"><button type="button" class="mic-btn" id="btn-mic-speak" aria-label="点我大声跟读">' + ZebraArt.icon('mic') + '</button></div>';
     html += '<div style="font-weight:800;font-size:14px;color:var(--text-sub)" id="mic-hint">点一下话筒，大声说出来！</div>';
     html += '</div>';
 
@@ -5821,14 +6178,16 @@ body[data-theme="girl"] .bubble-btn {
     }
     saveState();
 
-    /* Render Victory Modal */
+    /* Render Victory Modal with crisp vector stars & cheering buddy */
     var starHtml = '';
     for (var i = 1; i <= 3; i++) {
-      starHtml += '<span class="v-star" style="' + (i > earned ? 'opacity:0.25;filter:grayscale(1)' : '') + '">⭐</span>';
+      starHtml += '<span class="v-star">' + ZebraArt.icon(i <= earned ? 'star' : 'star-dim') + '</span>';
     }
     $('victory-stars').innerHTML = starHtml;
-    $('victory-title').textContent = lv.id === totalLevels ? '🏆 全部通关！超级小明星！' : 'Awesome! 闯关成功！';
+    $('victory-title').textContent = lv.id === totalLevels ? '全部通关！超级小明星！' : 'Awesome! 闯关成功！';
     $('victory-sub').textContent = '获得 ' + earned + ' 颗金星星 · 解锁专属贴纸！';
+    var vBuddy = $('victory-buddy-art');
+    if (vBuddy) vBuddy.innerHTML = ZebraArt.get(theme.buddyArt);
     $('victory-sticker-art').innerHTML = ZebraArt.get(lv.sticker.art);
     $('victory-sticker-name').textContent = lv.sticker.name;
 
@@ -6057,13 +6416,16 @@ body[data-theme="girl"] .bubble-btn {
       switchScreen('welcome');
     });
 
-    /* Map banner speak greeting */
-    $('btn-map-greet-speak').addEventListener('click', function () {
+    /* Map banner speak greeting & pokeable buddy */
+    function greetFromMap(el) {
       ZebraAudio.unlock();
       var t = getTheme();
       ZebraAudio.speak(t.greetingEn, t.greetingZh);
-      burstFromEl(this, 10);
-    });
+      burstFromEl(el, 12);
+      showFloatingPraise(el, 'Hi!');
+    }
+    $('btn-map-greet-speak').addEventListener('click', function () { greetFromMap(this); });
+    $('map-buddy-art').addEventListener('click', function () { greetFromMap(this); });
 
     /* A-Z Alphabet soundboard buttons */
     $('btn-open-alphabet').addEventListener('click', function () {
@@ -6177,6 +6539,7 @@ body[data-theme="girl"] .bubble-btn {
 
   /* ==================== INIT ==================== */
   function init() {
+    hydrateStaticIcons();
     ZebraAudio.configure({
       voiceEngine: state.settings.voiceEngine,
       rate: state.settings.rate,

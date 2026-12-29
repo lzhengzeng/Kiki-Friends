@@ -27,32 +27,37 @@
   function numberCard(num, bg, border) {
     var dots = '';
     var positions = {
-      1: [[60, 96]],
-      2: [[44, 96], [76, 96]],
-      3: [[32, 96], [60, 96], [88, 96]],
-      4: [[24, 96], [48, 96], [72, 96], [96, 96]],
-      5: [[18, 96], [39, 96], [60, 96], [81, 96], [102, 96]]
+      1: [[60, 95]],
+      2: [[44, 95], [76, 95]],
+      3: [[32, 95], [60, 95], [88, 95]],
+      4: [[24, 95], [48, 95], [72, 95], [96, 95]],
+      5: [[19, 95], [39.5, 95], [60, 95], [80.5, 95], [101, 95]]
     };
     var pts = positions[num] || [];
     for (var i = 0; i < pts.length; i++) {
       var x = pts[i][0], y = pts[i][1];
-      dots += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>' +
-              '<circle cx="' + (x - 2) + '" cy="' + (y - 2) + '" r="2.2" fill="#FFF"/>';
+      dots += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#FDE047" stroke="#D97706" stroke-width="2.5"/>' +
+              '<circle cx="' + (x - 2.2) + '" cy="' + (y - 2.2) + '" r="2.4" fill="#FFFFFF"/>';
     }
     return wrap(
-      '<rect x="10" y="8" width="100" height="104" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="5"/>' +
-      '<text x="60" y="70" text-anchor="middle" font-size="60" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="3" paint-order="stroke" font-family="Nunito, PingFang SC, sans-serif">' + num + '</text>' +
+      '<rect x="10" y="12" width="100" height="100" rx="26" fill="' + border + '"/>' +
+      '<rect x="10" y="6" width="100" height="100" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="4.5"/>' +
+      '<rect x="18" y="13" width="84" height="24" rx="12" fill="#FFFFFF" opacity="0.24"/>' +
+      '<text x="60" y="68" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="4" paint-order="stroke" font-family="Nunito, PingFang SC, Arial Rounded MT Bold, sans-serif">' + num + '</text>' +
       dots
     );
   }
 
-  function phonicsBadge(letter, subEmoji, bg, border) {
+  function phonicsBadge(letter, _unused, bg, border) {
     return wrap(
-      '<rect x="8" y="8" width="104" height="104" rx="26" fill="' + bg + '" stroke="' + border + '" stroke-width="5"/>' +
-      '<circle cx="90" cy="30" r="16" fill="#FFFFFF" opacity="0.32"/>' +
-      '<text x="48" y="72" text-anchor="middle" font-size="60" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="3.5" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, sans-serif">' + letter + '</text>' +
-      '<text x="86" y="72" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFBEB">' + letter.toLowerCase() + '</text>' +
-      '<text x="60" y="102" text-anchor="middle" font-size="22">' + subEmoji + '</text>'
+      '<rect x="8" y="12" width="104" height="102" rx="28" fill="' + border + '"/>' +
+      '<rect x="8" y="6" width="104" height="100" rx="28" fill="' + bg + '" stroke="' + border + '" stroke-width="4.5"/>' +
+      '<rect x="16" y="13" width="88" height="24" rx="12" fill="#FFFFFF" opacity="0.24"/>' +
+      '<circle cx="92" cy="26" r="5" fill="#FFFFFF" opacity="0.5"/>' +
+      '<circle cx="80" cy="22" r="2.8" fill="#FFFFFF" opacity="0.55"/>' +
+      '<text x="45" y="77" text-anchor="middle" font-size="58" font-weight="900" fill="#FFFFFF" stroke="' + border + '" stroke-width="4" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, PingFang SC, sans-serif">' + letter + '</text>' +
+      '<text x="86" y="77" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFBEB" stroke="' + border + '" stroke-width="2.5" paint-order="stroke" font-family="Nunito, Arial Rounded MT Bold, PingFang SC, sans-serif">' + letter.toLowerCase() + '</text>' +
+      '<rect x="30" y="88" width="60" height="7" rx="3.5" fill="#FFFFFF" opacity="0.32"/>'
     );
   }
 
@@ -951,12 +956,32 @@
     )
   };
 
+  /* ==================== CRISP UNIFIED VECTOR UI ICONS ==================== */
+  var ICONS = {
+    'speaker': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5C5 11.4 5.9 10.5 7 10.5H10.6L16.3 5.8C17.4 4.9 19 5.7 19 7.1V24.9C19 26.3 17.4 27.1 16.3 26.2L10.6 21.5H7C5.9 21.5 5 20.6 5 19.5V12.5Z" fill="currentColor"/><path d="M22.5 11.5C24.2 13.2 24.2 18.8 22.5 20.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M25.8 8.2C29.1 11.5 29.1 20.5 25.8 23.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+    'back': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.5 7.5L10 16L18.5 24.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16H24" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>',
+    'star': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3L19.9 10.9L28.6 12.2L22.3 18.3L23.8 27L16 22.9L8.2 27L9.7 18.3L3.4 12.2L12.1 10.9L16 3Z" fill="#FACC15" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/><path d="M16 6.2L18.2 10.6L14 12.8L16 6.2Z" fill="#FEF08A"/></svg>',
+    'star-dim': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3L19.9 10.9L28.6 12.2L22.3 18.3L23.8 27L16 22.9L8.2 27L9.7 18.3L3.4 12.2L12.1 10.9L16 3Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/></svg>',
+    'mic': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="4" width="10" height="16" rx="5" fill="currentColor"/><path d="M7.5 15.5C7.5 20.2 11.3 24 16 24C20.7 24 24.5 20.2 24.5 15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 24V28.5M11.5 28.5H20.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    'gear': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="2.8"/><path d="M16 4.5V7.5M16 24.5V27.5M4.5 16H7.5M24.5 16H27.5M7.9 7.9L10 10M22 22L24.1 24.1M24.1 7.9L22 10M10 22L7.9 24.1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="2.5"/></svg>',
+    'lock': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 14V10.5C10.5 7.5 13 5 16 5C19 5 21.5 7.5 21.5 10.5V14" stroke="#64748B" stroke-width="3" stroke-linecap="round"/><rect x="7" y="13.5" width="18" height="13.5" rx="4.5" fill="#94A3B8" stroke="#64748B" stroke-width="2.2"/><circle cx="16" cy="20" r="2.2" fill="#FFFFFF"/></svg>',
+    'medal': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4L14 14H18L22 4H10Z" fill="#EF4444"/><circle cx="16" cy="20" r="8.5" fill="#FACC15" stroke="#D97706" stroke-width="2"/><path d="M16 14.5L17.6 17.8L21.2 18.3L18.6 20.8L19.2 24.4L16 22.7L12.8 24.4L13.4 20.8L10.8 18.3L14.4 17.8L16 14.5Z" fill="#FFFBEB"/></svg>',
+    'abc': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="26" height="24" rx="7" fill="#8B5CF6"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF" font-family="Nunito, Arial Rounded MT Bold, sans-serif">Az</text></svg>',
+    'play': '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 7.5C10 6.1 11.5 5.2 12.7 5.9L25.2 13.4C26.4 14.1 26.4 15.9 25.2 16.6L12.7 24.1C11.5 24.8 10 23.9 10 22.5V7.5Z" fill="currentColor"/></svg>',
+    'check': '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
   function getArt(key) {
     return ART[key] || ART['star'];
   }
 
+  function getIcon(name) {
+    return ICONS[name] || '';
+  }
+
   global.ZebraArt = {
     get: getArt,
+    icon: getIcon,
     has: function (key) { return Boolean(ART[key]); }
   };
 })(window);

@@ -11,20 +11,33 @@
   <meta name="full-screen" content="yes">
   <meta name="theme-color" content="#38BDF8" id="meta-theme-color">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="斑马奇趣英语岛 · 4岁宝宝闯关启蒙">
-  <meta property="og:description" content="循序渐进18大启蒙关卡（覆盖家庭/衣物/天气/海洋与完整A-Z自然拼读），男孩恐龙探险 & 女孩独角兽魔法双模式！">
-  <title>斑马奇趣英语岛 · 4岁英语启蒙闯关</title>
+  <meta property="og:title" content="斑马奇趣英语岛 · Kiki &amp; Friends 4岁英语启蒙">
+  <meta property="og:description" content="循序渐进18大启蒙关卡（覆盖家庭/衣物/天气/海洋与完整A-Z自然拼读），男孩恐龙探险 &amp; 女孩独角兽魔法双模式！">
+  <title>斑马奇趣英语岛 · Kiki &amp; Friends 4岁英语启蒙</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body data-theme="boy">
-  <!-- Decorative animated background clouds/stars -->
+  <!-- Living Storybook Background: Drifting Clouds, Soft Stars & Rolling Meadow -->
   <div class="bg-decor" aria-hidden="true">
     <div class="bg-blob bg-blob-1"></div>
     <div class="bg-blob bg-blob-2"></div>
     <div class="bg-blob bg-blob-3"></div>
+    <svg class="bg-cloud bg-cloud-1" viewBox="0 0 180 72" fill="none">
+      <path d="M32 62C17 62 8 52 12 40C15 31 24 27 32 28C37 14 54 6 70 11C81 5 98 8 106 18C121 15 137 24 140 37C154 38 164 49 160 59C158 61 152 62 146 62H32Z" fill="#FFFFFF" opacity="0.62"/>
+    </svg>
+    <svg class="bg-cloud bg-cloud-2" viewBox="0 0 160 64" fill="none">
+      <path d="M26 56C14 56 6 47 10 36C13 28 21 24 29 25C34 12 50 5 64 11C75 6 90 9 98 19C112 16 126 24 128 36C140 37 148 46 144 54C142 56 136 56 130 56H26Z" fill="#FFFFFF" opacity="0.5"/>
+    </svg>
+    <div class="bg-twinkle bg-twinkle-1">✦</div>
+    <div class="bg-twinkle bg-twinkle-2">✦</div>
+    <div class="bg-twinkle bg-twinkle-3">✦</div>
+    <svg class="bg-hills" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path class="hill-back" d="M0 90 C300 20 560 130 920 68 C1180 24 1340 60 1440 82 L1440 160 L0 160 Z"/>
+      <path class="hill-front" d="M0 115 C360 62 700 150 1080 96 C1260 72 1370 90 1440 105 L1440 160 L0 160 Z"/>
+    </svg>
   </div>
 
-  <!-- Floating Particle / Confetti Layer -->
+  <!-- Floating Particle / Confetti / Praise Layer -->
   <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
   <!-- Main App Shell -->
@@ -33,47 +46,60 @@
     <!-- ==================== SCREEN 1: WELCOME / CHARACTER SELECT ==================== -->
     <section id="screen-welcome" class="screen screen-welcome active" aria-label="选择角色">
       <div class="welcome-inner">
-        <div class="welcome-badge">✨ 4岁幼儿英语启蒙闯关 ✨</div>
+        <div class="welcome-crest">
+          <div class="welcome-crest-art" id="welcome-logo-art"></div>
+          <div class="welcome-badge">Kiki &amp; Friends · 18关渐进式英语启蒙</div>
+        </div>
         <h1 class="welcome-title">斑马奇趣英语岛</h1>
-        <p class="welcome-subtitle">选一位小伙伴，一起玩转英语吧！</p>
+        <p class="welcome-subtitle">选一位小伙伴，开启听、点、说趣味闯关之旅！</p>
 
         <div class="hero-picker">
           <!-- Boy Mode Card -->
           <button type="button" class="hero-card hero-card-boy" data-pick-mode="boy" aria-label="男孩探险模式：小宇和小恐龙">
             <div class="hero-card-ribbon">男孩探险模式</div>
-            <div class="hero-avatar-stage" id="welcome-boy-art"></div>
+            <div class="hero-avatar-halo halo-boy">
+              <div class="hero-avatar-stage" id="welcome-boy-art"></div>
+            </div>
             <div class="hero-card-name">小宇 &amp; 恐龙 Rex</div>
             <div class="hero-card-tags">
-              <span>🦖 恐龙太空</span>
-              <span>🚗 酷炫车队</span>
-              <span>🏆 超级奖杯</span>
+              <span>恐龙太空</span>
+              <span>酷炫车队</span>
+              <span>A-Z拼读</span>
             </div>
-            <div class="hero-cta hero-cta-boy">点我出发 ▶</div>
+            <div class="hero-cta hero-cta-boy">
+              <span>点我出发</span>
+              <span class="cta-icon" data-ui-icon="play"></span>
+            </div>
           </button>
 
           <!-- Girl Mode Card -->
           <button type="button" class="hero-card hero-card-girl" data-pick-mode="girl" aria-label="女孩魔法模式：小朵和独角兽">
             <div class="hero-card-ribbon">女孩魔法模式</div>
-            <div class="hero-avatar-stage" id="welcome-girl-art"></div>
+            <div class="hero-avatar-halo halo-girl">
+              <div class="hero-avatar-stage" id="welcome-girl-art"></div>
+            </div>
             <div class="hero-card-name">小朵 &amp; 独角兽 Luna</div>
             <div class="hero-card-tags">
-              <span>🦄 魔法花园</span>
-              <span>🌈 梦幻童话</span>
-              <span>👑 闪亮皇冠</span>
+              <span>魔法花园</span>
+              <span>梦幻童话</span>
+              <span>A-Z拼读</span>
             </div>
-            <div class="hero-cta hero-cta-girl">点我出发 ▶</div>
+            <div class="hero-cta hero-cta-girl">
+              <span>点我出发</span>
+              <span class="cta-icon" data-ui-icon="play"></span>
+            </div>
           </button>
         </div>
 
         <div class="welcome-footer-hint">
-          🔊 请打开手机声音，跟着外教发音一起点一点、说一说
+          <span class="hint-speaker-icon" data-ui-icon="speaker"></span>
+          <span>打开手机声音，跟着纯正英语点一点、玩一玩、说一说</span>
         </div>
       </div>
     </section>
 
     <!-- ==================== SCREEN 2: ADVENTURE MAP ==================== -->
     <section id="screen-map" class="screen screen-map" aria-label="关卡地图">
-      <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" id="btn-switch-hero" class="pill-btn hero-pill" aria-label="切换男孩女孩角色">
@@ -84,34 +110,35 @@
         </div>
         <div class="topbar-right">
           <button type="button" id="btn-open-alphabet" class="pill-btn alphabet-pill" aria-label="打开A到Z自然拼读字母墙">
-            <span>🔤</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="abc"></span>
             <span>A-Z</span>
           </button>
           <button type="button" id="btn-open-stickers" class="pill-btn sticker-pill" aria-label="我的贴纸簿">
-            <span class="pill-emoji">🌟</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="star"></span>
             <span id="topbar-star-count">0</span>
             <span class="pill-divider">|</span>
-            <span class="pill-emoji">🏅</span>
+            <span class="ui-svg-icon ui-svg-sm" data-ui-icon="medal"></span>
             <span id="topbar-sticker-count">0/18</span>
           </button>
           <button type="button" id="btn-parent-gate" class="icon-btn parent-btn" aria-label="长按进入家长中心" title="长按进入家长中心">
             <span class="parent-ring" id="parent-hold-ring"></span>
-            <span>⚙️</span>
+            <span class="ui-svg-icon ui-svg-md" data-ui-icon="gear"></span>
           </button>
         </div>
       </header>
 
-      <!-- Map Hero Greeting Banner -->
       <div class="map-scroll-area" id="map-scroll-area">
         <div class="map-container">
           <div class="map-banner" id="map-banner">
-            <div class="map-buddy-wrap" id="map-buddy-art"></div>
+            <button type="button" class="map-buddy-wrap" id="map-buddy-art" aria-label="戳一戳小伙伴"></button>
             <div class="map-banner-copy">
-              <div class="map-world-tag" id="map-world-tag">恐龙探险岛</div>
+              <div class="map-world-tag" id="map-world-tag">恐龙探险英语岛</div>
               <h2 class="map-greeting" id="map-greeting">Hi! Let's play English!</h2>
-              <p class="map-sub" id="map-sub">已完成 0/10 关 · 点亮更多贴纸吧</p>
+              <p class="map-sub" id="map-sub">已完成 0/18 关 · 收集更多贴纸吧</p>
             </div>
-            <button type="button" id="btn-map-greet-speak" class="speak-circle-btn" aria-label="听小伙伴打招呼">🔊</button>
+            <button type="button" id="btn-map-greet-speak" class="speak-circle-btn" aria-label="听小伙伴打招呼">
+              <span class="ui-svg-icon ui-svg-lg" data-ui-icon="speaker"></span>
+            </button>
           </div>
 
           <!-- World Chapters & Progressive Levels -->
@@ -123,7 +150,9 @@
     <!-- ==================== SCREEN 3: GAMEPLAY STAGE ==================== -->
     <section id="screen-play" class="screen screen-play" aria-label="闯关学习">
       <header class="play-topbar">
-        <button type="button" id="btn-play-back" class="icon-btn back-btn" aria-label="返回地图">⬅</button>
+        <button type="button" id="btn-play-back" class="icon-btn back-btn" aria-label="返回地图">
+          <span class="ui-svg-icon ui-svg-md" data-ui-icon="back"></span>
+        </button>
         <div class="play-progress-wrap">
           <div class="play-phase-badge" id="play-phase-badge">1. 听音认词</div>
           <div class="play-progress-bar">
@@ -131,9 +160,9 @@
           </div>
         </div>
         <div class="play-stars-hud" id="play-stars-hud" aria-label="本关星星进度">
-          <span class="hud-star">⭐</span>
-          <span class="hud-star">⭐</span>
-          <span class="hud-star">⭐</span>
+          <span class="hud-star"></span>
+          <span class="hud-star"></span>
+          <span class="hud-star"></span>
         </div>
       </header>
 
@@ -147,21 +176,22 @@
   <!-- ==================== MODAL: LEVEL CELEBRATION ==================== -->
   <div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card victory-card">
-      <div class="victory-rays"></div>
-      <div class="victory-stars" id="victory-stars">
-        <span class="v-star">⭐</span>
-        <span class="v-star">⭐</span>
-        <span class="v-star">⭐</span>
-      </div>
-      <h2 class="victory-title" id="victory-title">Awesome! 太棒啦!</h2>
-      <p class="victory-sub" id="victory-sub">解锁全新贴纸奖励！</p>
-      <div class="victory-sticker-box">
-        <div class="victory-sticker-art" id="victory-sticker-art"></div>
-        <div class="victory-sticker-name" id="victory-sticker-name">超级小恐龙</div>
-      </div>
-      <div class="victory-actions">
-        <button type="button" id="btn-victory-map" class="big-btn big-btn-secondary">🗺️ 回地图</button>
-        <button type="button" id="btn-victory-next" class="big-btn big-btn-primary">下一关 ▶</button>
+      <div class="victory-rays" aria-hidden="true"></div>
+      <div class="victory-content">
+        <div class="victory-stars" id="victory-stars"></div>
+        <h2 class="victory-title" id="victory-title">Awesome! 太棒啦!</h2>
+        <p class="victory-sub" id="victory-sub">解锁全新贴纸奖励！</p>
+        <div class="victory-sticker-box">
+          <div class="victory-buddy-cheer" id="victory-buddy-art"></div>
+          <div class="victory-sticker-main">
+            <div class="victory-sticker-art" id="victory-sticker-art"></div>
+            <div class="victory-sticker-name" id="victory-sticker-name">超级小恐龙</div>
+          </div>
+        </div>
+        <div class="victory-actions">
+          <button type="button" id="btn-victory-map" class="big-btn big-btn-secondary">回地图</button>
+          <button type="button" id="btn-victory-next" class="big-btn big-btn-primary">下一关 ▶</button>
+        </div>
       </div>
     </div>
   </div>
@@ -170,7 +200,7 @@
   <div id="modal-alphabet" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card alphabet-card">
       <div class="modal-header">
-        <h2>🔤 A–Z 自然拼读点读墙</h2>
+        <h2>A–Z 自然拼读点读墙</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-alphabet" aria-label="关闭">✕</button>
       </div>
       <div class="az-preview-banner" id="az-preview-banner">
@@ -179,7 +209,9 @@
           <div class="az-preview-en" id="az-preview-en">A is for Apple!</div>
           <div class="az-preview-zh" id="az-preview-zh">点下方任意字母听发音和单词</div>
         </div>
-        <button type="button" class="speak-circle-btn" id="btn-az-replay" aria-label="重读当前字母">🔊</button>
+        <button type="button" class="speak-circle-btn" id="btn-az-replay" aria-label="重读当前字母">
+          <span class="ui-svg-icon ui-svg-lg" data-ui-icon="speaker"></span>
+        </button>
       </div>
       <div id="az-grid" class="az-grid"></div>
     </div>
@@ -189,7 +221,7 @@
   <div id="modal-stickers" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card album-card">
       <div class="modal-header">
-        <h2 id="album-title">🏅 我的贴纸簿</h2>
+        <h2 id="album-title">我的贴纸簿</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-stickers" aria-label="关闭">✕</button>
       </div>
       <p class="album-desc" id="album-desc">每完成一关就能收集一枚闪亮贴纸，点贴纸还能听英语哦！</p>
@@ -201,13 +233,13 @@
   <div id="modal-parent" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card parent-card">
       <div class="modal-header">
-        <h2>👨‍👩‍👧 家长中心 &amp; 启蒙设置</h2>
+        <h2>家长中心 &amp; 启蒙设置</h2>
         <button type="button" class="close-modal-btn" data-close-modal="modal-parent" aria-label="关闭">✕</button>
       </div>
       <div class="parent-body">
         <div class="parent-stats-row">
           <div class="stat-box">
-            <div class="stat-num" id="stat-levels">0/10</div>
+            <div class="stat-num" id="stat-levels">0/18</div>
             <div class="stat-label">已通关数</div>
           </div>
           <div class="stat-box">
@@ -224,7 +256,7 @@
           <div class="setting-row">
             <div>
               <div class="setting-title">语音朗读引擎</div>
-              <div class="setting-note">微信端推荐“智能自动”（离线优先，微信无语音自动切换自然词典发音）</div>
+              <div class="setting-note">推荐“智能自动”（单轨防重音，安卓微信自动切换自然词典发音）</div>
             </div>
             <select id="set-voice-engine" class="setting-select">
               <option value="auto">智能自动</option>
@@ -281,12 +313,12 @@
         </div>
 
         <div class="parent-words-section">
-          <div class="setting-title">📚 本模式核心启蒙词表（点单词可试听）</div>
+          <div class="setting-title">本模式核心启蒙词表（点单词可试听）</div>
           <div id="parent-word-chips" class="parent-word-chips"></div>
         </div>
 
         <div class="parent-footer-actions">
-          <button type="button" id="btn-test-voice" class="small-btn">🔊 测试英文发音</button>
+          <button type="button" id="btn-test-voice" class="small-btn">测试英文发音</button>
           <button type="button" id="btn-reset-progress" class="small-btn small-btn-danger">重置当前角色进度</button>
         </div>
       </div>
@@ -297,7 +329,7 @@
   <div id="modal-eyecare" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card eyecare-card">
       <div class="eyecare-art" id="eyecare-buddy-art"></div>
-      <h2>🌙 护眼休息时间到啦！</h2>
+      <h2>护眼休息时间到啦！</h2>
       <p>宝宝已经玩得很棒啦！看看远处的绿树，休息一下小眼睛吧～</p>
       <button type="button" id="btn-eyecare-continue" class="big-btn big-btn-primary">家长点击：继续玩 10 分钟</button>
     </div>
@@ -306,7 +338,6 @@
   <!-- Toast helper -->
   <div id="toast" class="toast" aria-live="polite"></div>
 
-  <!-- Classic script loading works on both HTTP/WeChat AND direct file:// without CORS errors -->
   <script src="./svg-art.js"></script>
   <script src="./data.js"></script>
   <script src="./audio.js"></script>
