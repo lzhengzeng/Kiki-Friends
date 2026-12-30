@@ -628,10 +628,11 @@
     phaseState.findIndex = 0;
     phaseState.roundMisses = 0;
     phaseState.locked = false;
-    renderFindRound();
+    /* Speak Round 1 synchronously inside user click gesture so iOS/WeChat autoplay NEVER blocks it */
+    renderFindRound(true);
   }
 
-  function renderFindRound() {
+  function renderFindRound(speakImmediately) {
     var lv = activeLevel;
     var target = phaseState.findQueue[phaseState.findIndex];
     var totalRounds = phaseState.findQueue.length;
@@ -666,7 +667,13 @@
 
     main.innerHTML = html;
     wirePromptSpeak(askEn, target.zh);
-    scheduleAutoSpeak(askEn, target.zh, 240, true);
+    if (speakImmediately) {
+      clearAutoSpeakTimer();
+      ZebraAudio.speak(askEn, target.zh);
+      scheduleIdleReminder(askEn, target.zh);
+    } else {
+      scheduleAutoSpeak(askEn, target.zh, 240, true);
+    }
 
     var cards = main.querySelectorAll('.quiz-card');
     for (var c = 0; c < cards.length; c++) {
@@ -1645,9 +1652,9 @@
 
   /* ==================== GLOBAL EVENT WIRING ==================== */
   function bindGlobalEvents() {
-    /* First user tap anywhere unlocks audio for WeChat / iOS */
-    document.addEventListener('touchstart', function () { ZebraAudio.unlock(); }, { once: true, passive: true });
-    document.addEventListener('mousedown', function () { ZebraAudio.unlock(); }, { once: true });
+    /* First user tap anywhere unlocks AudioContext & primes HTMLAudio for WeChat / iOS */
+    document.addEventListener('touchstart', function () { ZebraAudio.prime(); }, { once: true, passive: true });
+    document.addEventListener('mousedown', function () { ZebraAudio.prime(); }, { once: true });
 
     /* Welcome hero selection */
     var pickBtns = document.querySelectorAll('[data-pick-mode]');
